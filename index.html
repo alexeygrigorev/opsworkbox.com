@@ -1,12 +1,18 @@
 ---
 layout: default
 title: SOPs, templates, and tasks
+funnel_page: home
 description: Write SOPs, save task templates, and track recurring and one-off work with OpsWorkbox.
 ---
 <section class="intro" aria-labelledby="headline">
   <h1 id="headline">Write down how work gets done. Then do it again.</h1>
   <p>OpsWorkbox brings SOPs, reusable task templates, and everyday tasks into one workspace for your Business OS.</p>
-  <a class="dk-button dk-button--primary dk-button--lg" href="{{ site.app_url }}">Open OpsWorkbox</a>
+  <div class="intro__actions">
+    <a class="dk-button dk-button--primary dk-button--lg" href="{{ site.app_url }}">Open OpsWorkbox</a>
+    {%- if site.workflows.size > 0 %}
+    <a href="{{ '/workflows/' | relative_url }}">Read the workflow guides</a>
+    {%- endif %}
+  </div>
 </section>
 <div class="features">
   <section>

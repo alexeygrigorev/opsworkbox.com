@@ -1,0 +1,29 @@
+---
+layout: default
+collection_index: workflows
+title: Workflow guides
+description: Each guide is one recurring job, freight proof of delivery for example, with a worksheet at the end for your own team.
+section: workflows
+funnel_page: workflows
+---
+<header class="page-head">
+  <h1>Workflow guides</h1>
+  <p class="dek">Each guide is one recurring job, freight proof of delivery for example, with a worksheet at the end for your own team.</p>
+</header>
+{%- if site.workflows.size > 0 %}
+{%- assign grouped = site.workflows | group_by: "group" | sort: "name" %}
+{%- for group in grouped %}
+<section class="doc-group" aria-labelledby="group-{{ forloop.index }}">
+  {%- if group.name != "" %}
+  <h2 id="group-{{ forloop.index }}">{{ group.name }}</h2>
+  {%- else %}
+  <h2 id="group-{{ forloop.index }}" class="dk-visually-hidden">All workflows</h2>
+  {%- endif %}
+  {% include doc-list.html docs=group.items %}
+</section>
+{%- endfor %}
+{%- else %}
+<div class="dk-callout dk-callout--info prelaunch">
+  <p>We're still reviewing the first guides, they'll show up here soon.</p>
+</div>
+{%- endif %}

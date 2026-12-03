@@ -1,0 +1,7 @@
+# First-party lead collector: aws-infra sandbox/opsworkbox (API Gateway HTTP
+# API -> Lambda -> DynamoDB), contract v1. Set base_url to the deployed HTTPS
+# base (no trailing slash) once it is published; the site then posts to
+# <base_url>/signup and <base_url>/event. While empty, /course/ and /cohort/
+# show static prelaunch text, no form, and no events are sent.
+base_url: "https://hhzdc1qttk.execute-api.eu-west-1.amazonaws.com"
+consent_version: "2026-12"

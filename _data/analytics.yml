@@ -1,0 +1,4 @@
+# Umami (cookie-free). Leave both empty until a dedicated OpsWorkbox site ID
+# exists on the existing Umami instance. Nothing loads while either is empty.
+umami_script_url: ""
+umami_website_id: ""

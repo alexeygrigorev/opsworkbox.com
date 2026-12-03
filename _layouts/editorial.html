@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article class="article">
+  {% include article-head.html %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  {%- if page.sources %}
+  <section class="prose sources" aria-labelledby="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      {%- for source in page.sources %}
+      <li><a href="{{ source.url }}">{{ source.title }}</a>{% if source.note %}: {{ source.note }}{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  <p class="article-foot"><a href="{{ '/workflows/' | relative_url }}">Browse workflow guides</a></p>
+</article>

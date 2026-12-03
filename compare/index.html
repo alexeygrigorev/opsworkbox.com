@@ -1,0 +1,19 @@
+---
+layout: default
+collection_index: compare
+title: Comparisons
+description: We compare OpsWorkbox with other SOP tools you might be looking at, side by side.
+section: compare
+---
+<header class="page-head">
+  <h1>Comparisons</h1>
+  <p class="dek">We compare OpsWorkbox with other SOP tools you might be looking at (Process Street, Trainual, SweetProcess and Scribe) side by side.</p>
+</header>
+{%- if site.compare.size > 0 %}
+{% include doc-list.html docs=site.compare %}
+{%- endif %}
+{%- if site.compare.size == 0 %}
+<div class="dk-callout dk-callout--info prelaunch">
+  <p>No comparisons are published yet.</p>
+</div>
+{%- endif %}

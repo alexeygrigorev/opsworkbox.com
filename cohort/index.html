@@ -1,0 +1,25 @@
+---
+layout: default
+title: Next Maven cohort
+description: Our live cohort course on Maven. The next cohort is being prepared and the dates aren't set yet. Leave your email to hear when enrollment opens.
+section: cohort
+funnel_page: cohort
+---
+<article class="article">
+  <header class="article-head">
+    <p class="article-badge"><span class="dk-badge dk-badge--info">Next cohort in preparation</span></p>
+    <h1>{{ site.maven_program_name }}</h1>
+    <p class="dek">It's our live cohort course on Maven. The next cohort is being prepared and the dates aren't set yet{% if site.data.lead_api.base_url != "" %}<span data-hide-on-success>, leave us your email so we'll contact you when enrollment opens</span>.{% else %}, we'll put a sign-up form up here soon.{% endif %}</p>
+  </header>
+  {%- if site.data.lead_api.base_url != "" %}
+  <section class="notify" aria-labelledby="notify-heading">
+    <h2 id="notify-heading">Get notified</h2>
+    {% assign notify_intent = "maven_cohort" %}{% include notify-form.html intent=notify_intent show_workflow=false %}
+  </section>
+  <p class="article-foot">The program is on Maven if you want to look at it now.</p>
+  <p class="cohort-action"><a class="dk-button dk-button--secondary" href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">See the program on Maven</a></p>
+  {%- else %}
+  <p class="article-foot">The program is on Maven if you want to look at it now.</p>
+  <p class="cohort-action"><a class="dk-button dk-button--primary dk-button--lg" href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">See the program on Maven</a></p>
+  {%- endif %}
+</article>

@@ -1,0 +1,26 @@
+---
+layout: default
+collection_index: guides
+title: Guides
+description: Longer articles where we write about the general stuff, how to write an SOP and how to automate parts of recurring work.
+section: guides
+---
+<header class="page-head">
+  <h1>Guides</h1>
+  <p class="dek">Longer articles where we write about the general stuff, how to write an SOP and how to automate parts of recurring work.</p>
+</header>
+{%- if site.guides.size > 0 %}
+{% include doc-list.html docs=site.guides %}
+{%- endif %}
+{%- if site.guides.size == 0 and site.compare.size == 0 %}
+<div class="dk-callout dk-callout--info prelaunch">
+  <p>We haven't published anything here yet, start with the <a href="{{ '/workflows/' | relative_url }}">workflow guides</a>.</p>
+</div>
+{%- endif %}
+{%- if site.compare.size > 0 %}
+<section class="doc-group" aria-labelledby="comparisons">
+  <h2 id="comparisons">Comparisons</h2>
+  {% include doc-list.html docs=site.compare %}
+  <p><a href="{{ '/compare/' | relative_url }}">All comparisons</a></p>
+</section>
+{%- endif %}

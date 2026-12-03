@@ -1,0 +1,31 @@
+---
+layout: default
+title: Automate one workflow
+description: A small course we're still putting together. Pick one job your team keeps doing, write down how it's done and automate one step of it.
+section: course
+funnel_page: course
+---
+<article class="article">
+  <header class="article-head">
+    <p class="article-badge"><span class="dk-badge dk-badge--info">Being prepared</span></p>
+    <h1>Automate one workflow</h1>
+    <p class="dek">A small course we're still putting together. You pick one job your team keeps doing, a dental supply order for example, write down how it's done and automate one step of it.</p>
+  </header>
+  <script type="application/json" id="workflow-index">{ {%- for wf in site.workflows -%}{%- assign wf_slug = wf.niche | default: wf.url | split: '/' | last -%}{{ wf_slug | jsonify }}:{"title":{{ wf.title | jsonify }},"url":{{ wf.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%} }</script>
+  <div class="prose">
+    <h2>In the course</h2>
+    <p>Write down what kicks the job off, the steps, who does each one and when it's finished. Save it in OpsWorkbox as a task template. Automate one step and run it once.</p>
+  </div>
+  {%- if site.data.lead_api.base_url != "" %}
+  <section class="notify" aria-labelledby="notify-heading">
+    <h2 id="notify-heading">Get notified</h2>
+    <p data-hide-on-success>The course is still being prepared, leave us your email so we'll contact you when it's ready.</p>
+    {% assign notify_intent = "starter_course" %}{% include notify-form.html intent=notify_intent show_workflow=true %}
+  </section>
+  {%- else %}
+  <div class="dk-callout dk-callout--info prelaunch">
+    <p>The course is still being prepared and the sign-up form isn't open yet.{% if site.workflows.size > 0 %} For now have a look at the <a href="{{ '/workflows/' | relative_url }}">workflow guides</a>.{% endif %}</p>
+  </div>
+  {%- endif %}
+  <p class="article-foot">We also run a live cohort on Maven, the <a href="{{ '/cohort/' | relative_url }}">{{ site.maven_program_name }}</a>.</p>
+</article>

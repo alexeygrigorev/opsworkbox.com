@@ -1,8 +1,46 @@
 title: OpsWorkbox
+description: Write SOPs, save task templates, and track recurring and one-off work.
 url: https://opsworkbox.com
 baseurl: ""
 app_url: https://app.opsworkbox.com/
 # Monitored support contact rendered on /privacy/ and /terms/ (Google OAuth verification).
 support_email: alexey@datatalks.club
+maven_program_url: https://maven.com/alexey-grigorev/ai-native-business-operating-system
+maven_program_name: AI-Native Business Operating System
+
+collections:
+  workflows:
+    output: true
+    permalink: /workflows/:name/
+  guides:
+    output: true
+    permalink: /guides/:name/
+  compare:
+    output: true
+    permalink: /compare/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: workflows
+    values:
+      layout: workflow
+      section: workflows
+      funnel_page: workflow
+  - scope:
+      path: ""
+      type: guides
+    values:
+      layout: editorial
+      section: guides
+  - scope:
+      path: ""
+      type: compare
+    values:
+      layout: editorial
+      section: compare
+
 exclude:
   - README.md
+  - docs
+  - scripts

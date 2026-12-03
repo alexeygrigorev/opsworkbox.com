@@ -2,7 +2,7 @@
 
 This repository holds the public content for [opsworkbox.com](https://opsworkbox.com/). The authenticated application is intended for [app.opsworkbox.com](https://app.opsworkbox.com/). Its source is in [alexeygrigorev/opsworkbox](https://github.com/alexeygrigorev/opsworkbox).
 
-The site is built with [Rustkyll](https://github.com/alexeygrigorev/rustkyll). The homepage content lives in `index.html`, and the shared page frame lives in `_layouts/default.html`.
+The site is built with [Rustkyll](https://github.com/alexeygrigorev/rustkyll). The homepage content lives in `index.html`, and the shared page frame lives in `_layouts/default.html`. Workflow guides, longer guides and comparisons live in the `_workflows/`, `_guides/` and `_compare/` collections. [docs/funnel.md](docs/funnel.md) covers the publishing rule, the course waitlist, attribution, events and the SEO plan.
 
 ## Local preview
 

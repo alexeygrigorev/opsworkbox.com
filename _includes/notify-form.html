@@ -1,0 +1,48 @@
+{%- comment -%}
+First-party "Notify me" form. Params: intent (starter_course or maven_cohort),
+show_workflow (true/false). Rendered only when site.data.lead_api.base_url is
+set. A lead exists only after the collector answers 2xx; opening or
+submitting the form is not a lead by itself.
+{%- endcomment -%}
+<form class="notify-form dk-stack" data-lead-form data-intent="{{ include.intent }}" data-endpoint="{{ site.data.lead_api.base_url }}/signup" data-consent-version="{{ site.data.lead_api.consent_version }}" novalidate hidden>
+  <div>
+    <label class="dk-label" for="notify-email-{{ include.intent }}">Email</label>
+    <input class="dk-input" id="notify-email-{{ include.intent }}" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="notify-email-error-{{ include.intent }}">
+    <p class="dk-field-error" id="notify-email-error-{{ include.intent }}" data-field-error="email" hidden>That doesn't look like an email address.</p>
+  </div>
+  {%- if include.show_workflow and site.workflows.size > 0 %}
+  <div>
+    <label class="dk-label" for="notify-workflow">Workflow you want to automate</label>
+    <select class="dk-select" id="notify-workflow" name="niche" data-workflow-select>
+      <option value="">Not sure yet</option>
+      {%- assign sorted_workflows = site.workflows | sort: "title" %}
+      {%- for wf in sorted_workflows %}
+      {%- assign wf_slug = wf.niche | default: wf.url | split: '/' | last %}
+      <option value="{{ wf_slug }}">{{ wf.title }}</option>
+      {%- endfor %}
+    </select>
+  </div>
+  {%- endif %}
+  <div class="notify-form__trap" aria-hidden="true">
+    <input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Website">
+  </div>
+  <div>
+  <label class="dk-check notify-form__consent">
+    <input type="checkbox" name="consent" required aria-describedby="notify-consent-error-{{ include.intent }}">
+    <span>{% if include.intent == "maven_cohort" %}Email me when enrollment for the next cohort opens.{% else %}Email me when the course is ready.{% endif %} No other mail.</span>
+  </label>
+  <p class="dk-field-error" id="notify-consent-error-{{ include.intent }}" data-field-error="consent" hidden>Tick the checkbox too, otherwise we can't email you.</p>
+  </div>
+  <div class="notify-form__actions">
+    <button class="dk-button dk-button--primary dk-button--lg" type="submit" data-notify-submit>Notify me</button>
+    <div data-notify-status role="status" aria-live="polite"></div>
+  </div>
+</form>
+<div class="dk-callout dk-callout--success" data-notify-done tabindex="-1" hidden>
+  <p>All set, we'll email you {% if include.intent == "maven_cohort" %}when enrollment for the next cohort opens{% else %}when the course is ready{% endif %}.</p>
+</div>
+<noscript>
+  <div class="dk-callout dk-callout--info">
+    <p>This form only works with JavaScript on, so turn it on and reload the page.</p>
+  </div>
+</noscript>

@@ -1,0 +1,18 @@
+{%- case page.collection -%}
+  {%- when 'workflows' -%}{%- assign parent_title = 'Workflows' -%}{%- assign parent_url = '/workflows/' -%}
+  {%- when 'compare' -%}{%- assign parent_title = 'Comparisons' -%}{%- assign parent_url = '/compare/' -%}
+  {%- else -%}{%- assign parent_title = 'Guides' -%}{%- assign parent_url = '/guides/' -%}
+{%- endcase -%}
+{% include breadcrumbs.html parent_title=parent_title parent_url=parent_url %}
+<header class="article-head">
+  <h1>{{ page.title }}</h1>
+  {%- if page.description %}
+  <p class="dek">{{ page.description }}</p>
+  {%- endif %}
+  {%- if page.author and page.date %}
+  <p class="byline">{{ page.author }} · <time class="dk-mono" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %b %Y' }}</time>{% if page.last_modified_at %} · updated <time class="dk-mono" datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: '%-d %b %Y' }}</time>{% endif %}</p>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"author":{"@type":"Person","name":{{ page.author | jsonify }}},"datePublished":{{ page.date | date: '%Y-%m-%d' | jsonify }}{% if page.last_modified_at %},"dateModified":{{ page.last_modified_at | date: '%Y-%m-%d' | jsonify }}{% endif %},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"publisher":{"@type":"Organization","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }}}}
+  </script>
+  {%- endif %}
+</header>

@@ -3,26 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="color-scheme" content="light dark">
+  <script>if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');</script>
+  {%- assign page_title = page.title | default: site.title -%}
+  {%- assign page_description = page.description | default: site.description -%}
+  {%- if page.url == "/" -%}{%- assign full_title = site.title | append: " · " | append: page_title -%}{%- else -%}{%- assign full_title = page_title | append: " · " | append: site.title -%}{%- endif %}
+  <title>{{ full_title | escape }}</title>
+  <meta name="description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
+  {%- assign empty_index = false -%}
+  {%- if page.collection_index -%}{%- if site[page.collection_index].size == 0 -%}{%- assign empty_index = true -%}{%- endif -%}{%- endif %}
+  {%- if page.noindex or empty_index %}
+  <meta name="robots" content="noindex">
+  {%- else %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- endif %}
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:type" content="{% if page.layout == 'editorial' or page.layout == 'workflow' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
   <link rel="icon" type="image/png" sizes="120x120" href="{{ '/assets/opsworkbox-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/dakit/dakit.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-  <title>{{ site.title | escape }} · {{ page.title | escape }}</title>
+  {%- if site.data.analytics.umami_script_url != "" and site.data.analytics.umami_website_id != "" %}
+  <script defer src="{{ site.data.analytics.umami_script_url }}" data-website-id="{{ site.data.analytics.umami_website_id }}" data-domains="opsworkbox.com" data-do-not-track="true"></script>
+  {%- endif %}
+  <script defer src="{{ '/assets/funnel.js' | relative_url }}"{% if site.data.lead_api.base_url != "" %} data-collector="{{ site.data.lead_api.base_url }}"{% endif %}></script>
 </head>
-<body>
+<body{% if page.funnel_page %} data-funnel-page="{{ page.funnel_page }}"{% endif %}{% if page.collection == 'workflows' %} data-niche="{{ page.niche | default: page.url | split: '/' | last }}"{% endif %}>
+  <a class="dk-skip-link" href="#main">Skip to content</a>
   <header class="site-header site-width">
     <a class="wordmark" href="{{ '/' | relative_url }}">
       <img src="{{ '/assets/opsworkbox-icon.png' | relative_url }}" width="28" height="28" alt="">
       {{ site.title | escape }}
     </a>
-    <a class="dk-button dk-button--secondary" href="{{ site.app_url }}">Sign in</a>
+    <nav class="site-nav" aria-label="Site">
+      {%- if site.workflows.size > 0 %}
+      <a href="{{ '/workflows/' | relative_url }}"{% if page.section == 'workflows' %} aria-current="page"{% endif %}>Workflows</a>
+      {%- endif %}
+      {%- if site.guides.size > 0 %}
+      <a href="{{ '/guides/' | relative_url }}"{% if page.section == 'guides' or page.section == 'compare' %} aria-current="page"{% endif %}>Guides</a>
+      {%- endif %}
+      <a href="{{ '/course/' | relative_url }}"{% if page.section == 'course' %} aria-current="page"{% endif %}>Course</a>
+    </nav>
+    <a class="dk-button dk-button--secondary site-signin" href="{{ site.app_url }}">Sign in</a>
   </header>
-  <main class="site-width">
+  <main id="main" class="site-width">
     {{ content }}
   </main>
   <footer class="site-footer site-width">
-    <nav class="dk-cluster" aria-label="Site policies">
+    <nav aria-label="Footer">
+      {%- if site.workflows.size > 0 %}
+      <a href="{{ '/workflows/' | relative_url }}">Workflows</a>
+      {%- endif %}
+      {%- if site.guides.size > 0 %}
+      <a href="{{ '/guides/' | relative_url }}">Guides</a>
+      {%- endif %}
+      {%- if site.compare.size > 0 %}
+      <a href="{{ '/compare/' | relative_url }}">Comparisons</a>
+      {%- endif %}
+      <a href="{{ '/course/' | relative_url }}">Course</a>
+      <a href="{{ '/cohort/' | relative_url }}"{% if page.section == 'cohort' %} aria-current="page"{% endif %}>Maven cohort</a>
+      <a href="{{ site.app_url }}">Open OpsWorkbox</a>
       <a href="{{ '/privacy/' | relative_url }}">Privacy policy</a>
       <a href="{{ '/terms/' | relative_url }}">Terms of service</a>
     </nav>
