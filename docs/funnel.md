@@ -28,7 +28,12 @@ scripts/content-gate.sh _workflows/<slug>.md
 ```
 
 It fails unless `stylint` passes and `slop-detect` scores the file at 0.18 or
-less. Drafts stay outside the repository. A small approved slice is fine:
+less.
+
+When the first page of a collection ships, delete the `sitemap: false` line
+from that collection's index (`workflows/index.html`, `guides/index.html` or
+`compare/index.html`). While a collection is empty its index is `noindex` and
+stays out of the sitemap. Drafts stay outside the repository. A small approved slice is fine:
 indexes, the course workflow picker and the sitemap list only what exists.
 
 ### Front matter
