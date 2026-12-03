@@ -1,0 +1,6 @@
+title: OpsWorkbox
+url: https://opsworkbox.com
+baseurl: ""
+app_url: https://app.opsworkbox.com/
+exclude:
+  - README.md

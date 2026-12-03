@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/dakit/dakit.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <title>{{ site.title | escape }} · {{ page.title | escape }}</title>
+</head>
+<body>
+  <header class="site-header site-width">
+    <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <a class="dk-button dk-button--secondary" href="{{ site.app_url }}">Sign in</a>
+  </header>
+  <main class="site-width">
+    {{ content }}
+  </main>
+</body>
+</html>
