@@ -1,0 +1,73 @@
+.site-width {
+  width: min(100% - 2 * var(--dk-space-6), 66rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--dk-space-3);
+  min-height: 4.5rem;
+  padding-block: var(--dk-space-3);
+  border-bottom: 1px solid var(--dk-border-default);
+}
+
+.wordmark {
+  color: var(--dk-text-heading);
+  font-size: 1.15rem;
+  font-weight: var(--dk-weight-bold);
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.intro {
+  padding-block: clamp(3.5rem, 9vw, 8rem);
+}
+
+.intro h1 {
+  max-width: 13ch;
+  margin: 0;
+  color: var(--dk-text-heading);
+  font-size: clamp(2.65rem, 8vw, 6.75rem);
+  font-weight: var(--dk-weight-bold);
+  letter-spacing: -0.075em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 40ch;
+  margin: var(--dk-space-6) 0 var(--dk-space-7);
+  color: var(--dk-text-muted);
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  border-top: 1px solid var(--dk-border-default);
+  margin-bottom: var(--dk-space-8);
+}
+
+.features section {
+  padding: var(--dk-space-6) var(--dk-space-7) var(--dk-space-7) 0;
+}
+
+.features h2 {
+  margin: 0 0 var(--dk-space-2);
+  color: var(--dk-text-heading);
+  font-size: 1.15rem;
+}
+
+.features p {
+  max-width: 30ch;
+  margin: 0;
+  color: var(--dk-text-muted);
+}
+
+.dk-button {
+  text-decoration: none;
+}
