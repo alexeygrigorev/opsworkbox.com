@@ -2,6 +2,7 @@ title: OpsWorkbox
 url: https://opsworkbox.com
 baseurl: ""
 app_url: https://app.opsworkbox.com/
+# Monitored support contact rendered on /privacy/ and /terms/ (Google OAuth verification).
 support_email: alexey@datatalks.club
 exclude:
   - README.md
