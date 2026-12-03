@@ -27,5 +27,5 @@ funnel_page: course
     <p>The course is still being prepared and the sign-up form isn't open yet.{% if site.workflows.size > 0 %} For now have a look at the <a href="{{ '/workflows/' | relative_url }}">workflow guides</a>.{% endif %}</p>
   </div>
   {%- endif %}
-  <p class="article-foot">We also run a live cohort on Maven, the <a href="{{ '/cohort/' | relative_url }}">{{ site.maven_program_name }}</a>.</p>
+  <p class="article-foot">We also run a live cohort on Maven, the <a href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">{{ site.maven_program_name }}</a>.</p>
 </article>

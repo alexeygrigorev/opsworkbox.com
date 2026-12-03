@@ -154,12 +154,12 @@
 
   var funnelPage = document.body.getAttribute('data-funnel-page');
   var pageNiche = document.body.getAttribute('data-niche') || '';
+  var courseNiche = '';
 
   if (funnelPage === 'workflow' && pageNiche) track('workflow_guide_view', pageNiche);
 
   // The selector includes published guides and can add one known campaign job.
   if (funnelPage === 'course') {
-    var courseNiche = '';
     var preselect = document.querySelector('[data-workflow-select]');
     var requested = new URLSearchParams(window.location.search).get('workflow') || '';
     if (preselect && SLUG.test(requested)) {
@@ -186,7 +186,7 @@
     if (!el) return;
     var name = el.getAttribute('data-funnel-event');
     if (name === 'course_preview_click' || name === 'worksheet_download_click') track(name, pageNiche);
-    else if (name === 'maven_cohort_click') track(name, '');
+    else if (name === 'maven_cohort_click') track(name, courseNiche || pageNiche);
   });
 
   // Waitlist forms.

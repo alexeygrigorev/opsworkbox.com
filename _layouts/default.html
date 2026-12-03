@@ -63,7 +63,7 @@
       <a href="{{ '/compare/' | relative_url }}">Comparisons</a>
       {%- endif %}
       <a href="{{ '/course/' | relative_url }}">Course</a>
-      <a href="{{ '/cohort/' | relative_url }}"{% if page.section == 'cohort' %} aria-current="page"{% endif %}>Maven cohort</a>
+      <a href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">Maven cohort</a>
       <a href="{{ site.app_url }}">Open OpsWorkbox</a>
       <a href="{{ '/privacy/' | relative_url }}">Privacy policy</a>
       <a href="{{ '/terms/' | relative_url }}">Terms of service</a>
