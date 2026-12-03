@@ -15,6 +15,10 @@
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dk-space-2);
+  min-height: var(--dk-size-touch);
   color: var(--dk-text-heading);
   font-size: 1.15rem;
   font-weight: var(--dk-weight-bold);
@@ -70,4 +74,35 @@
 
 .dk-button {
   text-decoration: none;
+}
+
+.site-footer {
+  border-top: 1px solid var(--dk-border-default);
+  padding-block: var(--dk-space-2) var(--dk-space-4);
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dk-size-touch);
+}
+
+.policy {
+  max-width: 68ch;
+  padding-block: var(--dk-space-7) var(--dk-space-8);
+  overflow-wrap: anywhere;
+}
+
+.policy h1 {
+  margin-bottom: var(--dk-space-3);
+  font-size: var(--dk-text-xl);
+}
+
+.policy h2 {
+  margin-block: var(--dk-space-6) var(--dk-space-2);
+  font-size: var(--dk-text-lg);
+}
+
+.policy p + p {
+  margin-top: var(--dk-space-3);
 }

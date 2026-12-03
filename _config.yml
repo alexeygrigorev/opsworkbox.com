@@ -2,5 +2,6 @@ title: OpsWorkbox
 url: https://opsworkbox.com
 baseurl: ""
 app_url: https://app.opsworkbox.com/
+support_email: alexey@datatalks.club
 exclude:
   - README.md
