@@ -27,8 +27,11 @@ committing one, run:
 scripts/content-gate.sh _workflows/<slug>.md
 ```
 
-It fails unless `stylint` passes and `slop-detect` scores the file at 0.18 or
-less.
+The gate checks mechanical Stylint. It also scores the body, meta
+description, lead and the description with the lead against 0.18 using
+the pinned Stylint model. It runs locally with the Stylint and PyYAML
+environment. Review any extra copy added by the layout in the rendered page
+before releasing a guide.
 
 When the first page of a collection ships, delete the `sitemap: false` line
 from that collection's index (`workflows/index.html`, `guides/index.html` or
@@ -43,6 +46,7 @@ title: Short, specific title
 description: One or two sentences; used for the meta description and the index row.
 group: Finance          # workflows only; index task group
 niche: month-end-close  # workflows only; defaults to the file name
+worksheet_file: /assets/worksheets/month-end-close.xlsx  # optional, ungated download
 worksheet:              # optional; rendered as a checklist
   - Step written as an instruction.
 author: Alexey Grigorev # guides/compare: Article JSON-LD is emitted only when author and date are both set

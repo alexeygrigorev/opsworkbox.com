@@ -6,6 +6,9 @@ layout: default
   <div class="prose">
     {{ content }}
   </div>
+  {%- if page.worksheet_file %}
+  <p class="article-foot"><a href="{{ page.worksheet_file | relative_url }}" download>Download the Excel worksheet</a></p>
+  {%- endif %}
   {%- if page.worksheet %}
   <section class="worksheet" aria-labelledby="worksheet">
     <h2 id="worksheet">Worksheet</h2>
@@ -19,8 +22,8 @@ layout: default
   {%- endif %}
   <section class="next-step" aria-labelledby="next-step">
     <h2 id="next-step">Automate one step of this</h2>
-    <p>We're putting together a small course around this kind of job, you write it down, save it in OpsWorkbox and automate one step. The exercise is already up if you want to have a look.</p>
-    <a class="dk-button dk-button--primary dk-button--lg" href="{{ '/course/' | relative_url }}?workflow={{ page.niche | default: page.url | split: '/' | last }}" data-funnel-event="course_preview_click">Preview the course exercise</a>
+    <p>The course is still being prepared.</p>
+    <a class="dk-button dk-button--primary dk-button--lg" href="{{ '/course/' | relative_url }}?workflow={{ page.niche | default: page.url | split: '/' | last }}" data-funnel-event="course_preview_click">See the course plan</a>
   </section>
   {%- if page.sources %}
   <section class="prose sources" aria-labelledby="sources">
