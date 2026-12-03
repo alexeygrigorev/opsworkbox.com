@@ -202,6 +202,8 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-lead-form]'), function (form) {
     if (!collector) return; // form stays hidden: no dead CTA
     form.hidden = false;
+    var fallback = form.parentNode.querySelector('[data-lead-fallback]');
+    if (fallback) fallback.hidden = true;
 
     var button = form.querySelector('[data-notify-submit]');
     var status = form.querySelector('[data-notify-status]');
@@ -210,6 +212,7 @@
     var done = form.parentNode.querySelector('[data-notify-done]');
     var email = form.querySelector('input[name=email]');
     var consent = form.querySelector('input[name=consent]');
+    var submitConsent = form.hasAttribute('data-submit-consent');
     var trap = form.querySelector('input[name=website]');
     var select = form.querySelector('[data-workflow-select]');
     var list = form.getAttribute('data-intent');
@@ -252,10 +255,13 @@
       // Each error sits next to its own field; no summary callout.
       emailError.hidden = validEmail;
       email.setAttribute('aria-invalid', validEmail ? 'false' : 'true');
-      consentError.hidden = consent.checked;
-      consent.setAttribute('aria-invalid', consent.checked ? 'false' : 'true');
-      if (!validEmail || !consent.checked) {
-        (validEmail ? consent : email).focus();
+      var validConsent = submitConsent || (consent && consent.checked);
+      if (consent && consentError) {
+        consentError.hidden = validConsent;
+        consent.setAttribute('aria-invalid', validConsent ? 'false' : 'true');
+      }
+      if (!validEmail || !validConsent) {
+        (validEmail && consent ? consent : email).focus();
         return;
       }
       if (navigator.onLine === false) {

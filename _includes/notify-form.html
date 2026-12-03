@@ -4,7 +4,8 @@ show_workflow (true/false). Rendered only when site.data.lead_api.base_url is
 set. A lead exists only after the collector answers 2xx; opening or
 submitting the form is not a lead by itself.
 {%- endcomment -%}
-<form class="notify-form dk-stack" data-lead-form data-intent="{{ include.intent }}" data-endpoint="{{ site.data.lead_api.base_url }}/signup" data-consent-version="{{ site.data.lead_api.consent_version }}" novalidate hidden>
+{%- assign consent_version = include.consent_version | default: site.data.lead_api.consent_version -%}
+<form class="notify-form dk-stack" data-lead-form data-intent="{{ include.intent }}" data-endpoint="{{ site.data.lead_api.base_url }}/signup" data-consent-version="{{ consent_version }}"{% if include.explicit_submit_consent %} data-submit-consent{% endif %} novalidate hidden>
   <div>
     <label class="dk-label" for="notify-email-{{ include.intent }}">Email</label>
     <input class="dk-input" id="notify-email-{{ include.intent }}" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="notify-email-error-{{ include.intent }}">
@@ -26,6 +27,7 @@ submitting the form is not a lead by itself.
   <div class="notify-form__trap" aria-hidden="true">
     <input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Website">
   </div>
+  {%- unless include.explicit_submit_consent %}
   <div>
   <label class="dk-check notify-form__consent">
     <input type="checkbox" name="consent" required aria-describedby="notify-consent-error-{{ include.intent }}">
@@ -33,6 +35,7 @@ submitting the form is not a lead by itself.
   </label>
   <p class="dk-field-error" id="notify-consent-error-{{ include.intent }}" data-field-error="consent" hidden>Tick the checkbox too, otherwise we can't email you.</p>
   </div>
+  {%- endunless %}
   <div class="notify-form__actions">
     <button class="dk-button dk-button--primary dk-button--lg" type="submit" data-notify-submit>Notify me</button>
     <div data-notify-status role="status" aria-live="polite"></div>
@@ -41,8 +44,8 @@ submitting the form is not a lead by itself.
 <div class="dk-callout dk-callout--success" data-notify-done tabindex="-1" hidden>
   <p>All set, we'll email you {% if include.intent == "maven_cohort" %}when enrollment for the next cohort opens{% else %}when the course is ready{% endif %}.</p>
 </div>
-<noscript>
-  <div class="dk-callout dk-callout--info">
+{%- unless include.explicit_submit_consent %}<noscript>{% endunless %}
+  <div class="dk-callout dk-callout--info" data-lead-fallback>
     <p>This form only works with JavaScript on, so turn it on and reload the page.</p>
   </div>
-</noscript>
+{%- unless include.explicit_submit_consent %}</noscript>{% endunless %}

@@ -20,7 +20,7 @@ funnel_page: course
   <section class="notify" aria-labelledby="notify-heading">
     <h2 id="notify-heading">Get notified</h2>
     <p data-hide-on-success>The course is still being prepared, leave us your email so we'll contact you when it's ready.</p>
-    {% assign notify_intent = "starter_course" %}{% include notify-form.html intent=notify_intent show_workflow=true %}
+    {% assign notify_intent = "starter_course" %}{% include notify-form.html intent=notify_intent show_workflow=true explicit_submit_consent=true consent_version="2026-12-notify" %}
   </section>
   {%- else %}
   <div class="dk-callout dk-callout--info prelaunch">
