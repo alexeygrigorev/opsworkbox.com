@@ -128,3 +128,27 @@ Content:
   for, a feature table with only verifiable facts and their sources, where
   each one is the better choice, and the date the facts were checked.
 - Book and course references appear as a Sources list on the page that uses them.
+
+### Search discovery after deployment
+
+The sitemap lists canonical, indexable pages. To request recrawls in Bing and
+other IndexNow participants, send only the new or changed public HTTPS URLs
+after verifying each one is live. The site's public ownership key is
+`indexnow.txt`. Here's a submission for the two waitlists:
+
+```sh
+key=$(cat indexnow.txt)
+jq -n --arg key "$key" '{
+  host: "opsworkbox.com",
+  key: $key,
+  keyLocation: "https://opsworkbox.com/indexnow.txt",
+  urlList: ["https://opsworkbox.com/course/", "https://opsworkbox.com/cohort/"]
+}' | curl --fail-with-body --show-error --silent -o /dev/null -w '%{http_code}\n' \
+  -H 'Content-Type: application/json; charset=utf-8' --data-binary @- \
+  https://www.bing.com/indexnow
+```
+
+Record the response. HTTP 200 confirms receipt. HTTP 202 confirms receipt
+with key verification pending. Check actual index coverage separately.
+Google Search Console uses its own sitemap and URL Inspection reports.
+[Official IndexNow documentation](https://www.indexnow.org/documentation)
