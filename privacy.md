@@ -28,7 +28,7 @@ OpsWorkbox uses Umami to understand how people use the service. Application even
 
 If you join a waitlist, we save your email and which course you picked. We use your email to tell you when the course opens. Amazon Web Services hosts these records. To leave a waitlist, email the address below and tell us which course you signed up for.
 
-The form records when you sign up, the workflow you picked and any campaign tags or referring website your browser shares. The site counts visits to a guide or course preview and clicks to Maven. Those events don't include your email.
+The form records when you sign up, the workflow you picked and any campaign tags or referring website your browser shares. Your email stays on the waitlist. We count visits to guides and course previews and clicks on worksheet and Maven links separately.
 
 ## Your information and how to contact us
 

@@ -58,6 +58,15 @@ sources:                # optional; rendered as a Sources list
     note: chapter 3
 ```
 
+## Direct links by workflow
+
+Use `/course/?workflow=<id>` with an ID from `_data/course_workflows.yml`
+for a campaign link. The visitor sees the preselected job and can choose
+“Not sure yet” before saving. Unknown IDs are ignored. Published guides
+still appear in the selector and keep the same links. The canonical course
+URL stays `/course/`. A campaign link can record demand before its guide
+is published.
+
 ## Lead capture
 
 Leads go to the first-party collector in `DataTalksClub/aws-infra`
@@ -96,9 +105,13 @@ derives the channel.
 | Event | When | Collector action |
 |---|---|---|
 | `workflow_guide_view` | a workflow guide loads | `guide_view` |
+| `worksheet_download_click` | a guide's Excel download link is clicked | `worksheet_download_click` |
 | `course_preview_click` | the guide's primary button is clicked | `course_preview_click` |
-| `course_preview_view` | `/course/` loads (`niche` from `?workflow=` when it matches a published guide) | `course_preview_view` |
+| `course_preview_view` | `/course/` loads (`niche` from a matching published guide or campaign job) | `course_preview_view` |
 | `maven_cohort_click` | the Maven program link is clicked | `maven_cohort_click` |
+
+The worksheet event records an activation of the download link. The browser
+downloads the workbook directly, regardless of tracking availability.
 
 Umami is optional. Fill `_data/analytics.yml` with the script URL and a
 dedicated OpsWorkbox website ID; until then no Umami script loads. Umami

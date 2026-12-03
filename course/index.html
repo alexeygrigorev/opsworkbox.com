@@ -11,7 +11,7 @@ funnel_page: course
     <h1>Automate one workflow</h1>
     <p class="dek">A small course we're still putting together. You pick one job your team keeps doing, a dental supply order for example, write down how it's done and automate one step of it.</p>
   </header>
-  <script type="application/json" id="workflow-index">{ {%- for wf in site.workflows -%}{%- assign wf_slug = wf.niche | default: wf.url | split: '/' | last -%}{{ wf_slug | jsonify }}:{"title":{{ wf.title | jsonify }},"url":{{ wf.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%} }</script>
+  <script type="application/json" id="course-workflows">{{ site.data.course_workflows | jsonify }}</script>
   <div class="prose">
     <h2>In the course</h2>
     <p>Write down what kicks the job off, the steps, who does each one and when it's finished. Save it in OpsWorkbox as a task template. Automate one step and run it once.</p>

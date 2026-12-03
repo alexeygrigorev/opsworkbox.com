@@ -7,7 +7,7 @@ layout: default
     {{ content }}
   </div>
   {%- if page.worksheet_file %}
-  <p class="article-foot"><a href="{{ page.worksheet_file | relative_url }}" download>Download the Excel worksheet</a></p>
+  <p class="article-foot"><a href="{{ page.worksheet_file | relative_url }}" download data-funnel-event="worksheet_download_click">Download the Excel worksheet</a></p>
   {%- endif %}
   {%- if page.worksheet %}
   <section class="worksheet" aria-labelledby="worksheet">

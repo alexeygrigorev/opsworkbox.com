@@ -10,8 +10,8 @@ submitting the form is not a lead by itself.
     <input class="dk-input" id="notify-email-{{ include.intent }}" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="notify-email-error-{{ include.intent }}">
     <p class="dk-field-error" id="notify-email-error-{{ include.intent }}" data-field-error="email" hidden>That doesn't look like an email address.</p>
   </div>
-  {%- if include.show_workflow and site.workflows.size > 0 %}
-  <div>
+  {%- if include.show_workflow %}
+  <div data-workflow-picker{% if site.workflows.size == 0 %} hidden{% endif %}>
     <label class="dk-label" for="notify-workflow">Workflow you want to automate</label>
     <select class="dk-select" id="notify-workflow" name="niche" data-workflow-select>
       <option value="">Not sure yet</option>

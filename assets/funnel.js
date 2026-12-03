@@ -19,6 +19,7 @@
   var SLUG = /^[a-z0-9][a-z0-9_-]{0,39}$/;
   var COLLECTOR_ACTIONS = {
     workflow_guide_view: 'guide_view',
+    worksheet_download_click: 'worksheet_download_click',
     course_preview_click: 'course_preview_click',
     course_preview_view: 'course_preview_view',
     maven_cohort_click: 'maven_cohort_click'
@@ -156,20 +157,26 @@
 
   if (funnelPage === 'workflow' && pageNiche) track('workflow_guide_view', pageNiche);
 
-  // /course/?workflow=<slug>: preselect the workflow the visitor came from.
+  // The selector includes published guides and can add one known campaign job.
   if (funnelPage === 'course') {
     var courseNiche = '';
-    var index = {};
-    try {
-      var indexEl = document.getElementById('workflow-index');
-      if (indexEl) index = JSON.parse(indexEl.textContent) || {};
-    } catch (e) { index = {}; }
-    var requested = '';
-    try { requested = new URLSearchParams(window.location.search).get('workflow') || ''; } catch (e) { requested = ''; }
-    if (SLUG.test(requested) && Object.prototype.hasOwnProperty.call(index, requested)) {
-      courseNiche = requested;
-      var preselect = document.querySelector('[data-workflow-select]');
-      if (preselect) preselect.value = requested;
+    var preselect = document.querySelector('[data-workflow-select]');
+    var requested = new URLSearchParams(window.location.search).get('workflow') || '';
+    if (preselect && SLUG.test(requested)) {
+      var exists = Array.prototype.some.call(preselect.options, function (option) {
+        return option.value === requested;
+      });
+      var jobs = document.getElementById('course-workflows');
+      var campaignJobs = jobs ? JSON.parse(jobs.textContent) : {};
+      if (!exists && Object.prototype.hasOwnProperty.call(campaignJobs, requested)) {
+        preselect.add(new Option(campaignJobs[requested], requested));
+        exists = true;
+      }
+      if (exists) {
+        courseNiche = requested;
+        preselect.value = requested;
+        preselect.closest('[data-workflow-picker]').hidden = false;
+      }
     }
     track('course_preview_view', courseNiche);
   }
@@ -178,7 +185,7 @@
     var el = event.target.closest ? event.target.closest('[data-funnel-event]') : null;
     if (!el) return;
     var name = el.getAttribute('data-funnel-event');
-    if (name === 'course_preview_click') track(name, pageNiche);
+    if (name === 'course_preview_click' || name === 'worksheet_download_click') track(name, pageNiche);
     else if (name === 'maven_cohort_click') track(name, '');
   });
 
