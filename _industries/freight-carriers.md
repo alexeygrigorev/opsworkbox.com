@@ -1,6 +1,6 @@
 ---
 title: Proof of delivery for freight carriers
-description: Dispatch can see a delivered load before billing has the customer’s paperwork. On a load with several stops, keep each signed receipt beside its destination.
+description: Dispatch can see a delivered load before billing has the customer's paperwork. On a load with several stops, keep each signed receipt beside its destination.
 niche: freight-proof-of-delivery
 guide_action: Open the proof of delivery guide
 case_heading: Trace the missing receipt to its stop

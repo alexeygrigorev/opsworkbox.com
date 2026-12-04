@@ -3,7 +3,7 @@ title: RFQ intake for CNC machine shops
 description: Before an estimator prices a part, the shop needs to know which drawing to use and whether purchasing has an outside price. Keep the answer with the part so the estimator can see what the quote covers.
 niche: cnc-rfq
 guide_action: Open the CNC RFQ checklist
-case_heading: Which drawing should estimating use?
+case_heading: Drawing and finishing checks before estimating
 decisions:
 - label: Drawing revision
   detail: A buyer asks for 25 brackets to revision C on RFQ-402. The attached drawing says B. Intake asks for revision C or written approval to quote from B and keeps the reply with the drawing.

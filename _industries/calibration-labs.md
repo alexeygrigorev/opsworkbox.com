@@ -1,6 +1,6 @@
 ---
 title: Order intake for calibration labs
-description: Receiving can identify an instrument from its serial number and still have too little information to book bench time. Put the customer’s instructions beside the serial before the scheduler assigns the work.
+description: A serial number tells receiving which instrument arrived. To book bench time, the scheduler also needs the work the customer ordered. Put the customer's instructions beside the serial before the scheduler assigns the work.
 niche: calibration-lab-intake
 guide_action: Open the calibration intake guide
 case_heading: Give the bench an agreed scope

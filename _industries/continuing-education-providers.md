@@ -8,5 +8,5 @@ decisions:
 - label: Possible duplicate
   detail: Attendee ATT-506 has 42 minutes on one record for session SES-12 and a possible duplicate. The reviewer compares the join times to find any overlap before deciding how much attendance counts.
 - label: Eligibility review
-  detail: ATT-507 has 55 minutes and a clear duplicate check. The reviewer still checks that total against the session’s eligibility rule. Keep the decision with the roster used for the certificate export.
+  detail: ATT-507 has 55 minutes and a clear duplicate check. The reviewer still checks that total against the session's eligibility rule. Keep the decision with the roster used for the certificate export.
 ---
