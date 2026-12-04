@@ -12,7 +12,7 @@ worksheet_tool: marine-warranty
 
 The dealership claimed $480 on repair order RO-512, but accounting posted only $300 from credit memo CM-094. Before chasing the manufacturer for the other $180, the warranty desk needs to check how much labor the manufacturer approved. The difference between the claim and the credit shows which row to investigate first.
 
-<figure><img src="/assets/workflows/marine-warranty-photo.webp" width="1120" height="747" loading="lazy" decoding="async" alt="A marine technician holds service papers beside an outboard motor."><figcaption>Illustration.</figcaption></figure>
+<figure><img src="/assets/workflows/marine-warranty-still-life.webp" width="1120" height="747" loading="lazy" decoding="async" alt="An outboard motor beside a service record on a marina workbench."><figcaption>Illustration.</figcaption></figure>
 
 ## Match the credit to a claim
 

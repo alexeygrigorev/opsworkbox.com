@@ -10,7 +10,7 @@ worksheet_tool: food-supplier-documents
 
 A supplier sends a site certificate for Plant B. Your oat flour comes from Plant A. Keep the received certificate with the request and ask the supplier for the one that covers Plant A. A separate specification from Plant A can move to QA review while you wait.
 
-<figure><img src="/assets/workflows/food-supplier-documents-photo.webp" width="1120" height="747" loading="lazy" decoding="async" alt="A reviewer looks at two sheets of paperwork beside a sealed carton."><figcaption>Illustration.</figcaption></figure>
+<figure><img src="/assets/workflows/food-supplier-documents-still-life.webp" width="1120" height="747" loading="lazy" decoding="async" alt="A sealed carton beside two supplier documents on a receiving desk."><figcaption>Illustration.</figcaption></figure>
 
 ## Give each request its own row
 

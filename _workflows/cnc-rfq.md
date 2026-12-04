@@ -12,7 +12,7 @@ worksheet_tool: cnc-rfq
 
 On RFQ-402, the buyer asks for 25 brackets to revision C. You open the drawing and find revision B. Before an estimator prices the job, ask the buyer for revision C or written approval to quote from B. Keep their reply with the drawing the estimator will use.
 
-<figure><img src="/assets/workflows/cnc-rfq-photo.webp" width="1120" height="747" loading="lazy" decoding="async" alt="A machinist studies a drawing beside a machined bracket and a caliper."><figcaption>Illustration.</figcaption></figure>
+<figure><img src="/assets/workflows/cnc-rfq-still-life.webp" width="1120" height="747" loading="lazy" decoding="async" alt="A machined bracket, its drawing and a caliper on an inspection bench."><figcaption>Illustration.</figcaption></figure>
 
 ## Open one worksheet row per part and drawing
 
@@ -22,7 +22,7 @@ Copy the requested revision from the buyer's email, then read the revision print
 
 For the bracket on RFQ-402, the next action is a question for the buyer. Ask them to send revision C or confirm in writing that the shop should quote revision B. Assign that question to the person who handles the buyer's RFQ. Once the buyer replies, record the agreed revision and keep the reply with the file.
 
-<figure><picture><source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="/assets/workflows/cnc-rfq-drawing-check-mobile-dark.svg" width="352" height="352"><source media="(max-width: 480px)" srcset="/assets/workflows/cnc-rfq-drawing-check-mobile.svg" width="352" height="352"><source media="(prefers-color-scheme: dark)" srcset="/assets/workflows/cnc-rfq-drawing-check-dark.png"><img src="/assets/workflows/cnc-rfq-drawing-check.png" width="600" height="470" loading="lazy" decoding="async" alt="Compare the requested revision with the attached drawing. A mismatch goes back to the buyer. A match moves to the outside-work check."></picture></figure>
+<figure><picture><source media="(max-width: 480px)" srcset="/assets/workflows/cnc-rfq-drawing-check-mobile.svg" width="352" height="352"><img src="/assets/workflows/cnc-rfq-drawing-check.png" width="600" height="470" loading="lazy" decoding="async" alt="Compare the requested revision with the attached drawing. A mismatch goes back to the buyer. A match moves to the outside-work check."></picture></figure>
 
 ## Get the outside price before estimating
 

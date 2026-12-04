@@ -10,7 +10,7 @@ category: guides
 
 Ask the person who does the work to open the most recent case they finished. Follow it from the first message to the last record they changed. Ask them to show you the files and screens they used, and stop at the points where they had to make a choice.
 
-<figure><img src="/assets/workflows/process-interview-photo.webp" width="1120" height="747" loading="lazy" decoding="async" alt="Two workshop colleagues review a drawing while one takes notes."><figcaption>Illustration.</figcaption></figure>
+<figure><img src="/assets/workflows/process-interview-still-life.webp" width="1120" height="747" loading="lazy" decoding="async" alt="An open notebook, pencil and shop drawing on a workshop table."><figcaption>Illustration.</figcaption></figure>
 
 ## Look at one case together
 

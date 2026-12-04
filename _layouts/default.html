@@ -1,10 +1,9 @@
 <!doctype html>
-<html lang="en"{% if page.funnel_page == "home" %} data-surface="home"{% endif %}>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="{% if page.funnel_page == "home" %}light{% else %}light dark{% endif %}">
-  <script>if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');</script>
+  <meta name="color-scheme" content="light">
   {%- assign page_title = page.title | default: site.title -%}
   {%- assign page_description = page.description | default: site.description -%}
   {%- if page.url == "/" -%}{%- assign full_title = site.title | append: " · " | append: page_title -%}{%- else -%}{%- assign full_title = page_title | append: " · " | append: site.title -%}{%- endif %}
@@ -23,48 +22,47 @@
   <meta property="og:description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <link rel="icon" type="image/png" sizes="120x120" href="{{ '/assets/opsworkbox-icon.png' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/reference-design.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/public-site.css' | relative_url }}">
   {%- if site.data.analytics.umami_script_url != "" and site.data.analytics.umami_website_id != "" %}
   <script defer src="{{ site.data.analytics.umami_script_url }}" data-website-id="{{ site.data.analytics.umami_website_id }}" data-domains="opsworkbox.com" data-do-not-track="true"></script>
   {%- endif %}
   <script defer src="{{ '/assets/funnel-actions.js' | relative_url }}"{% if site.data.lead_api.base_url != "" %} data-collector="{{ site.data.lead_api.base_url }}"{% endif %}></script>
 </head>
 <body{% if page.funnel_page %} data-funnel-page="{{ page.funnel_page }}"{% endif %}{% if page.collection == 'workflows' %} data-niche="{{ page.niche | default: page.url | split: '/' | last }}"{% endif %}>
+  {%- assign current_path = page.url | remove: 'index.html' -%}
+  {%- assign sections = 'workflows,guides,compare,course' | split: ',' -%}
+  {%- capture section_links -%}
+    {%- for section in sections -%}
+      {%- if section == 'course' or site[section].size > 0 -%}
+        {%- assign section_path = '/' | append: section | append: '/' -%}
+        {%- assign label = section | capitalize -%}
+        {%- if section == 'compare' -%}{%- assign label = 'Comparisons' -%}{%- endif -%}
+        <a href="{{ section_path | relative_url }}"{% if current_path == section_path %} aria-current="page"{% elsif page.collection == section %} aria-current="location"{% endif %}>{{ label }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header site-width">
-    <a class="wordmark" href="{{ '/' | relative_url }}">
+    <a class="wordmark" href="{{ '/' | relative_url }}"{% if current_path == '/' %} aria-current="page"{% endif %}>
       {{ site.title | escape }}
     </a>
-    <nav class="site-nav" aria-label="Site">
-      {%- if site.workflows.size > 0 %}
-      <a href="{{ '/workflows/' | relative_url }}"{% if page.section == 'workflows' %} aria-current="page"{% endif %}>Workflows</a>
-      {%- endif %}
-      {%- if site.guides.size > 0 %}
-      <a href="{{ '/guides/' | relative_url }}"{% if page.section == 'guides' or page.section == 'compare' %} aria-current="page"{% endif %}>Guides</a>
-      {%- endif %}
-      <a href="{{ '/course/' | relative_url }}"{% if page.section == 'course' %} aria-current="page"{% endif %}>Course</a>
-    </nav>
     <a class="button button--secondary site-signin" href="{{ site.app_url }}">Sign in</a>
   </header>
-  <main id="main" class="site-width">
-    {{ content }}
+  <main class="site-width">
+    {%- unless page.funnel_page == 'home' %}
+    <nav class="site-nav" aria-label="Primary">{{ section_links }}</nav>
+    {%- endunless %}
+    <div id="main" tabindex="-1">
+      {{ content }}
+    </div>
   </main>
   <footer class="site-footer site-width">
     <nav aria-label="Footer">
-      {%- if site.workflows.size > 0 %}
-      <a href="{{ '/workflows/' | relative_url }}">Workflows</a>
-      {%- endif %}
-      {%- if site.guides.size > 0 %}
-      <a href="{{ '/guides/' | relative_url }}">Guides</a>
-      {%- endif %}
-      {%- if site.compare.size > 0 %}
-      <a href="{{ '/compare/' | relative_url }}">Comparisons</a>
-      {%- endif %}
-      <a href="{{ '/course/' | relative_url }}">Course</a>
+      {{ section_links }}
       <a href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">Maven cohort</a>
       <a href="{{ site.app_url }}">Open OpsWorkbox</a>
-      <a href="{{ '/privacy/' | relative_url }}">Privacy policy</a>
-      <a href="{{ '/terms/' | relative_url }}">Terms of service</a>
+      <a href="{{ '/privacy/' | relative_url }}"{% if current_path == '/privacy/' %} aria-current="page"{% endif %}>Privacy policy</a>
+      <a href="{{ '/terms/' | relative_url }}"{% if current_path == '/terms/' %} aria-current="page"{% endif %}>Terms of service</a>
     </nav>
   </footer>
 </body>

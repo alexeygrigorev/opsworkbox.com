@@ -1,6 +1,8 @@
-{%- comment -%}Params: parent_title, parent_url. Current page is the last crumb.{%- endcomment -%}
+{%- comment -%}The article title follows this trail. Include the current page in the structured data.{%- endcomment -%}
 <nav class="crumbs" aria-label="Breadcrumb">
-  <a href="{{ include.parent_url | relative_url }}">{{ include.parent_title }}</a>
+  <a href="{{ '/' | relative_url }}">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ include.parent_url | relative_url }}">{{ include.parent_title | escape }}</a>
 </nav>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[

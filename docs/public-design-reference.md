@@ -1,7 +1,17 @@
 # Public design reference
 
-The owner selected the rendered public site at `02fea51cb61b0adcfc88004743b4f6e4f5baa2f4`. Its homepage uses a white canvas, a 66rem column, Inter, a navy headline, a slate-blue action and a thin header rule. The current public styles reproduce those settings in the site stylesheet.
+The approved source is the public homepage at `02fea51cb61b0adcfc88004743b4f6e4f5baa2f4`. Its white canvas, navy Inter headings, slate-blue actions, light sign-in button, and thin dividers define the public site.
 
-The homepage follows the reference palette regardless of OS theme. The guides and tools still support an article-specific dark theme. The three collection links and course entry remain available from the site navigation and footer. Each article keeps its explicit next action, and each workflow guide keeps its workbook.
+## Layout
 
-Compare the historical archive and current homepage in Chromium at 360, 768 and desktop widths. Confirm the original heading line breaks and position, button and header treatments, and feature-list position. The homepage retains the newer guide-first CTA and footer links so the content remains discoverable.
+- Share the original 66rem frame, 24px gutters, and masthead across every public route.
+- Keep the homepage hero and feature row in their original positions.
+- Give the library pages the homepage's left alignment and generous introductory spacing. Show the guides as simple ruled lists that stack on phones.
+- Align article titles and prose with the same left edge. Limit line length in the article body and keep the worksheet and course actions near the content.
+- Use the reference's white surface regardless of the operating system theme. Select the corresponding light diagram at each width.
+
+The archive contains one page. The collection, article, course, and policy layouts are adaptations of that page's visual style.
+
+## Release check
+
+Build the site and open the homepage, each index, the articles, the course and cohort pages, and the policies at 360, 768, and 1280 pixels. Repeat with the browser's preferred color scheme set to dark. Verify the white canvas, shared masthead geometry, slate-blue links and primary actions, visible navigation, responsive diagrams, and lack of horizontal scrolling. Inspect the live `/workflows/` route through its homepage link before closing a sitewide design change.
