@@ -465,6 +465,38 @@ button:disabled { cursor: wait; opacity: .7; }
 
 /* Worksheet */
 
+.workbook-preview {
+  margin-block-end: var(--site-space-4);
+}
+
+.workbook-preview h2 {
+  margin: 0 0 var(--site-space-2);
+  color: var(--site-text-heading);
+  font-size: var(--site-text-xl);
+}
+
+.workbook-preview figure {
+  margin: 0;
+}
+
+.workbook-preview__sheet {
+  overflow-x: auto;
+  border: 1px solid var(--site-border-default);
+  border-radius: var(--site-radius-md);
+}
+
+.workbook-preview__sheet img {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+.workbook-preview figcaption {
+  margin-block-start: var(--site-space-2);
+  color: var(--site-text-muted);
+  font-size: var(--site-text-sm);
+}
+
 .worksheet-download {
   margin-block-end: var(--site-gap-block);
 }

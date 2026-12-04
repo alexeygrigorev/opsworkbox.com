@@ -5,6 +5,7 @@ layout: default
   {% include article-head.html %}
   {%- assign action = site.data.article_actions[page.url] -%}
   {%- if page.worksheet_file %}
+  {% include workbook-preview.html %}
   <p class="article-foot worksheet-download"><a href="{{ page.worksheet_file | relative_url }}" download data-funnel-event="worksheet_download_click" class="button button--primary button--lg">{{ action.worksheet | default: 'Download the Excel worksheet' | escape }}</a></p>
   {%- endif %}
   {% include article-art.html %}
