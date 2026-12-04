@@ -1292,3 +1292,10 @@ body[data-funnel-page="home"] {
 @media (min-width: 580px) {
   .book-overview { grid-template-columns: minmax(0, 1fr) 12rem; }
 }
+
+@media (max-width: 579px) {
+  .book-overview figure {
+    order: -1;
+    width: min(100%, 9rem);
+  }
+}
