@@ -13,6 +13,22 @@ We'd use Trainual to assign a purchasing lesson and check who has finished it. W
 
 OpsWorkbox publishes this site. We checked the product documentation on 3 December 2026.
 
+## Product screenshots
+
+<figure class="comparison-screenshot">
+  <a href="/assets/comparison-screenshots/dental-supply-exception.webp" aria-label="Open the OpsWorkbox screenshot at full size">
+    <img src="/assets/comparison-screenshots/dental-supply-exception.webp" width="680" height="674" alt="OpsWorkbox Card for a glove shortage. The supplier's response is outstanding and the credit memo check is blocked." loading="lazy" decoding="async">
+  </a>
+  <figcaption>The live work in the sample shortage runs on a Card. The outstanding supplier reply is visible to the next shift. Screenshot from the OpsWorkbox demo workspace.</figcaption>
+</figure>
+
+<figure class="comparison-screenshot">
+  <a href="https://help.trainual.com/hs-fs/hubfs/Knowledge%20Base%20Import/Screenshot%2B2024-01-25%2Bat%2B11_16_09%E2%80%AFAM-1.png?width=402" aria-label="Open the Trainual screenshot at full size" referrerpolicy="no-referrer">
+    <img src="https://help.trainual.com/hs-fs/hubfs/Knowledge%20Base%20Import/Screenshot%2B2024-01-25%2Bat%2B11_16_09%E2%80%AFAM-1.png?width=402" width="402" height="356" alt="The Trainual subject settings, with required completion and ordered content both checked." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  </a>
+  <figcaption>Trainual's subject settings show where a manager can require completion and set the order of the lessons. <a href="https://help.trainual.com/en/articles/5605381-force-order-single-subject-content">Screenshot source: Trainual Help Center</a>.</figcaption>
+</figure>
+
 ## Product documentation
 
 <table class="comparison-table" role="table">

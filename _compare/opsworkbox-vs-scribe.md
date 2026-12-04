@@ -12,6 +12,22 @@ We'd use Scribe to show somebody where to click in the lab software. If we neede
 
 OpsWorkbox publishes this site. We checked the product documentation on 3 December 2026.
 
+## Product screenshots
+
+<figure class="comparison-screenshot">
+  <a href="/assets/comparison-screenshots/calibration-intake.webp" aria-label="Open the OpsWorkbox screenshot at full size">
+    <img src="/assets/comparison-screenshots/calibration-intake.webp" width="680" height="674" alt="OpsWorkbox calibration intake Card. The order review is complete, the customer's reply is pending, and the bench handoff is blocked." loading="lazy" decoding="async">
+  </a>
+  <figcaption>The sample meter in OpsWorkbox. The Card stays open while intake waits for the customer to confirm the calibration range. Screenshot from the OpsWorkbox demo workspace.</figcaption>
+</figure>
+
+<figure class="comparison-screenshot">
+  <a href="https://support.scribehow.com/hc/article_attachments/18569493156509" aria-label="Open the Scribe screenshot at full size" referrerpolicy="no-referrer">
+    <img src="https://support.scribehow.com/hc/article_attachments/18569493156509" width="520" height="668" alt="Scribe guide with numbered steps, calendar screenshots, and circles highlighting where to click." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  </a>
+  <figcaption>Scribe's calendar guide pairs each instruction with a screenshot of the click. <a href="https://support.scribehow.com/hc/en-us/articles/8951146003741-New-User-Guide-Scribe-101">Screenshot source: Scribe Help Center</a>.</figcaption>
+</figure>
+
 ## Screenshot instructions and assigned work
 
 <table class="comparison-table" role="table">

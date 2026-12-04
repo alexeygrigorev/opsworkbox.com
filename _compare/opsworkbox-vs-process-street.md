@@ -13,6 +13,22 @@ We'd use OpsWorkbox if a named person is going to run the procedure from a Card.
 
 OpsWorkbox publishes this site. We checked the product documentation on 3 December 2026.
 
+## Product screenshots
+
+<figure class="comparison-screenshot">
+  <a href="/assets/comparison-screenshots/dental-supply-exception.webp" aria-label="Open the OpsWorkbox screenshot at full size">
+    <img src="/assets/comparison-screenshots/dental-supply-exception.webp" width="680" height="674" alt="OpsWorkbox Card for a glove shortage. The quantity check is done, the supplier's response is outstanding, and the credit memo check is blocked." loading="lazy" decoding="async">
+  </a>
+  <figcaption>The sample glove shortage in OpsWorkbox. Accounts payable waits for the supplier's correction before checking the credit memo. Screenshot from the OpsWorkbox demo workspace.</figcaption>
+</figure>
+
+<figure class="comparison-screenshot">
+  <a href="https://www.process.st/help/wp-content/uploads/2024/02/add-more-rules.png" aria-label="Open the Process Street screenshot at full size" referrerpolicy="no-referrer">
+    <img src="https://www.process.st/help/wp-content/uploads/2024/02/add-more-rules.png" width="1024" height="512" alt="Process Street's Conditional Logic editor shows a leave-approval rule and the option to add another rule." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  </a>
+  <figcaption>A rule in Process Street's leave request example. A choice in the form determines whether a task appears. <a href="https://www.process.st/help/docs/conditional-logic/">Screenshot source: Process Street Help Center</a>.</figcaption>
+</figure>
+
 ## Product documentation
 
 <table class="comparison-table" role="table">

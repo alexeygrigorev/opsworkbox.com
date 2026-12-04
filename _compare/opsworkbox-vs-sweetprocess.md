@@ -12,6 +12,22 @@ We'd use SweetProcess for a procedure with decisions that take staff down differ
 
 OpsWorkbox publishes this site. We checked the product documentation on 3 December 2026.
 
+## Product screenshots
+
+<figure class="comparison-screenshot">
+  <a href="/assets/comparison-screenshots/grant-reimbursement.webp" aria-label="Open the OpsWorkbox screenshot at full size">
+    <img src="/assets/comparison-screenshots/grant-reimbursement.webp" width="680" height="758" alt="OpsWorkbox grant reimbursement Card with the payment proof task waiting and finance review blocked by the evidence check." loading="lazy" decoding="async">
+  </a>
+  <figcaption>The April packet in OpsWorkbox. Finance review waits for the payment proof check because the Card links the two tasks. Screenshot from the OpsWorkbox demo workspace.</figcaption>
+</figure>
+
+<figure class="comparison-screenshot">
+  <a href="https://d1kejwy1bsvw2.cloudfront.net/site_media/media/1000x1000/files/642/26s03/b517c603-ee09-4cca-8d2a-cc1abd92ecfc.png" aria-label="Open the SweetProcess screenshot at full size" referrerpolicy="no-referrer">
+    <img src="https://d1kejwy1bsvw2.cloudfront.net/site_media/media/1000x1000/files/642/26s03/b517c603-ee09-4cca-8d2a-cc1abd92ecfc.png" width="560" height="566" alt="SweetProcess decision editor with a title field and two answer choices, each with a field for its target step." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  </a>
+  <figcaption>The SweetProcess decision editor lets you send each answer to a different step. <a href="https://www.sweetprocess.com/kb/8LBTequD/article/amHbfYV8x/how-do-i-add-a-decision-to-a-procedure/">Screenshot source: SweetProcess Help Center</a>.</figcaption>
+</figure>
+
 ## Recurring work and review
 
 <table class="comparison-table" role="table">
