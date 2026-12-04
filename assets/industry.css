@@ -1,0 +1,73 @@
+.industry {
+  padding-block-start: var(--site-space-7);
+}
+.industry-hero {
+  display: grid;
+  align-items: center;
+  gap: var(--site-space-6) var(--site-space-8);
+  margin: 0;
+  padding-block: var(--site-space-3) var(--site-space-7);
+}
+.industry-hero .dek {
+  max-inline-size: 58ch;
+  margin-block: var(--site-space-4) var(--site-space-5);
+}
+.industry-illustration {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 27rem;
+  block-size: auto;
+}
+.industry h2 {
+  margin: 0 0 var(--site-space-4);
+  color: var(--site-text-heading);
+  font-size: var(--site-text-xl);
+  line-height: var(--site-leading-tight);
+  letter-spacing: -.025em;
+}
+.industry-case {
+  display: grid;
+  align-items: start;
+  gap: var(--site-space-6) var(--site-space-8);
+  padding-block: var(--site-space-7);
+  border-block-start: 1px solid var(--site-border-default);
+}
+.industry-case-source {
+  margin: 0 0 var(--site-space-2);
+  color: var(--site-text-muted);
+  font-size: var(--site-text-sm);
+}
+.industry-decisions {
+  max-inline-size: 72ch;
+  margin: 0;
+}
+.industry-decisions div {
+  padding-block: var(--site-space-4);
+  border-block-start: 1px solid var(--site-border-default);
+}
+.industry-decisions div:last-child { padding-block-end: 0; }
+.industry-decisions dt { font-weight: var(--site-weight-semibold); }
+.industry-decisions dd { margin: var(--site-space-1) 0 0; }
+.industry-resources {
+  padding-block-start: var(--site-space-6);
+  border-block-start: 1px solid var(--site-border-default);
+}
+.industry-resources h2 { margin-block-end: var(--site-space-2); }
+.industry-resources ul { margin: 0; padding: 0; list-style: none; }
+.industry-resources a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--site-size-touch);
+  line-height: 1.4;
+}
+@media (min-width: 700px) {
+  .industry-hero { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .industry-case:has(.tool-preview) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .industry-case .tool-preview { max-inline-size: 21rem; }
+  .industry-decisions div {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr);
+    gap: var(--site-space-5);
+  }
+  .industry-decisions dd { margin: 0; }
+}

@@ -1,43 +1,58 @@
 - niche: av-rental-scope-changes
+  slug: av-rental-companies
   name: AV rental companies
 - niche: marine-warranty
+  slug: boat-dealers
   name: Boat dealers
   related:
     - /guides/document-a-workflow-before-automating/
 - niche: calibration-lab-intake
+  slug: calibration-labs
   name: Calibration labs
   related:
     - /compare/opsworkbox-vs-scribe/
 - niche: cnc-rfq
+  slug: cnc-machine-shops
   name: CNC machine shops
   related:
     - /guides/choose-first-workflow-systemology/
 - niche: commercial-insurance-renewals
+  slug: commercial-insurance-brokers
   name: Commercial insurance brokers
 - niche: subcontractor-pay-applications
+  slug: construction-subcontractors
   name: Construction subcontractors
 - niche: continuing-education-credits
+  slug: continuing-education-providers
   name: Continuing education providers
 - niche: dental-procurement
+  slug: dental-groups
   name: Dental groups
   related:
     - /compare/opsworkbox-vs-process-street/
     - /compare/opsworkbox-vs-trainual/
 - niche: fire-deficiency-quotes
+  slug: fire-protection-contractors
   name: Fire protection contractors
 - niche: food-supplier-documents
+  slug: food-manufacturers
   name: Food manufacturers
   related:
     - /guides/capture-how-the-work-actually-happens/
 - niche: freight-proof-of-delivery
+  slug: freight-carriers
   name: Freight carriers
 - niche: grant-reimbursement-evidence
+  slug: grant-administrators
   name: Grant administrators
   related:
     - /compare/opsworkbox-vs-sweetprocess/
 - niche: msp-license-reconciliation
+  slug: managed-it-service-providers
   name: Managed IT service providers
 - niche: restaurant-delivery-reconciliation
+  slug: restaurants
   name: Restaurants
 - niche: stormwater-inspection-closeout
+  slug: stormwater-consultants
   name: Stormwater consultants

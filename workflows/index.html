@@ -13,12 +13,12 @@ funnel_page: workflows
 
 {%- if site.workflows.size > 0 %}
 <nav class="niche-map" aria-labelledby="niche-map-heading">
-  <h2 id="niche-map-heading">Jump to your business</h2>
+  <h2 id="niche-map-heading">Choose your business</h2>
   <ul>
     {%- for entry in site.data.workflow_map %}
     {%- assign guide = site.workflows | where: "niche", entry.niche | first -%}
     {%- if guide %}
-    <li><a href="#{{ entry.niche }}">{{ entry.name | escape }}</a></li>
+    <li><a href="{{ '/industries/' | append: entry.slug | append: '/' | relative_url }}">{{ entry.name | escape }}</a></li>
     {%- endif %}
     {%- endfor %}
   </ul>
@@ -31,7 +31,7 @@ funnel_page: workflows
   {%- assign tool = site.data.workflow_tools[guide.worksheet_tool] -%}
   <section class="niche-entry{% if tool %} niche-entry--tool{% endif %}" id="{{ entry.niche }}" aria-labelledby="{{ entry.niche }}-heading" tabindex="-1">
     <div>
-      <h2 id="{{ entry.niche }}-heading">{{ entry.name | escape }}</h2>
+      <h2 id="{{ entry.niche }}-heading"><a href="{{ '/industries/' | append: entry.slug | append: '/' | relative_url }}">{{ entry.name | escape }}</a></h2>
       <p class="niche-guide"><a href="{{ guide.url | relative_url }}">{{ guide.title | escape }}</a></p>
       <p>{{ guide.description | escape }}</p>
       {%- if entry.related %}

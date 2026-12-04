@@ -23,6 +23,9 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <link rel="icon" type="image/png" sizes="120x120" href="{{ '/assets/opsworkbox-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/public-site.css' | relative_url }}">
+  {%- if page.collection == 'industries' %}
+  <link rel="stylesheet" href="{{ '/assets/industry.css' | relative_url }}">
+  {%- endif %}
   {%- if site.data.analytics.umami_script_url != "" and site.data.analytics.umami_website_id != "" %}
   <script defer src="{{ site.data.analytics.umami_script_url }}" data-website-id="{{ site.data.analytics.umami_website_id }}" data-domains="opsworkbox.com" data-do-not-track="true"></script>
   {%- endif %}
@@ -37,7 +40,7 @@
         {%- assign section_path = '/' | append: section | append: '/' -%}
         {%- assign label = section | capitalize -%}
         {%- if section == 'compare' -%}{%- assign label = 'Comparisons' -%}{%- endif -%}
-        <a href="{{ section_path | relative_url }}"{% if current_path == section_path %} aria-current="page"{% elsif page.collection == section %} aria-current="location"{% endif %}>{{ label }}</a>
+        <a href="{{ section_path | relative_url }}"{% if current_path == section_path %} aria-current="page"{% elsif page.collection == section or page.section == section %} aria-current="location"{% endif %}>{{ label }}</a>
       {%- endif -%}
     {%- endfor -%}
   {%- endcapture -%}

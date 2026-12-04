@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{%- assign entry = site.data.workflow_map | where: "niche", page.niche | first -%}
+{%- assign guide = site.workflows | where: "niche", page.niche | first -%}
+{%- assign art = site.data.article_art[page.niche] -%}
+{%- assign action = site.data.article_actions[guide.url] -%}
+{%- assign tool = site.data.workflow_tools[page.niche] -%}
+<article class="industry">
+  {% include breadcrumbs.html parent_title="Workflows" parent_url="/workflows/" current_name=entry.name %}
+  <header class="industry-hero article-head">
+    <div>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="dek">{{ page.description | escape }}</p>
+      <a class="button button--primary button--lg" href="{{ guide.url | relative_url }}">{{ page.guide_action | escape }}</a>
+    </div>
+    {% if art %}<img class="industry-illustration" src="{{ '/assets/illustrations/' | append: page.niche | append: '.webp' | relative_url }}" width="{{ art.width }}" height="{{ art.height }}" alt="{{ art.alt | escape }}" decoding="async">{% endif %}
+  </header>
+  <div class="industry-case">
+    <section aria-labelledby="case-heading">
+      <p class="industry-case-source">From the example worksheet</p>
+      <h2 id="case-heading">{{ page.case_heading | escape }}</h2>
+      <dl class="industry-decisions">
+        {% for decision in page.decisions %}
+        <div>
+          <dt>{{ decision.label | escape }}</dt>
+          <dd>{{ decision.detail | escape }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% if tool %}{% include tool-preview.html tool=tool slug=page.niche href=guide.url %}{% endif %}
+  </div>
+  <section class="industry-resources" aria-labelledby="resources-heading">
+    <h2 id="resources-heading">Resources</h2>
+    <ul>
+      <li><a href="{{ guide.url | relative_url }}#workbook-preview">{{ action.worksheet | replace: "Get the ", "Preview the " | remove: " (.xlsx)" | escape }}</a></li>
+      {% if entry.niche == "cnc-rfq" %}<li><a href="{{ '/systemology/' | relative_url }}">How SYSTEMology works</a></li>{% endif %}
+      {%- assign articles = site.guides | concat: site.compare -%}
+      {% for path in entry.related %}
+      {%- assign article = articles | where: "url", path | first -%}
+      {% if article %}<li><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></li>{% endif %}
+      {% endfor %}
+      <li><a href="{{ '/course/' | relative_url }}?workflow={{ page.niche | escape }}" data-funnel-event="course_preview_click" data-event-workflow="{{ page.niche | escape }}">{{ action.label | replace: " course plan", " course" | escape }}</a></li>
+    </ul>
+  </section>
+</article>

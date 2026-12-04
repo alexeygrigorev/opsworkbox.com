@@ -9,6 +9,9 @@ maven_program_url: https://maven.com/alexey-grigorev/ai-native-business-operatin
 maven_program_name: AI-Native Business Operating System
 
 collections:
+  industries:
+    output: true
+    permalink: /industries/:name/
   workflows:
     output: true
     permalink: /workflows/:name/
@@ -20,6 +23,13 @@ collections:
     permalink: /compare/:name/
 
 defaults:
+  - scope:
+      path: ""
+      type: industries
+    values:
+      layout: industry
+      section: workflows
+      funnel_page: industry
   - scope:
       path: ""
       type: workflows

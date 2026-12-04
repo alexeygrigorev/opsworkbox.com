@@ -3,7 +3,13 @@
   {%- when 'compare' -%}{%- assign parent_title = 'Comparisons' -%}{%- assign parent_url = '/compare/' -%}
   {%- else -%}{%- assign parent_title = 'Guides' -%}{%- assign parent_url = '/guides/' -%}
 {%- endcase -%}
-{% include breadcrumbs.html parent_title=parent_title parent_url=parent_url %}
+{%- if page.collection == 'workflows' -%}
+  {%- assign industry = site.data.workflow_map | where: "niche", page.niche | first -%}
+  {%- if industry -%}
+    {%- assign industry_url = '/industries/' | append: industry.slug | append: '/' -%}
+  {%- endif -%}
+{%- endif -%}
+{% include breadcrumbs.html parent_title=parent_title parent_url=parent_url industry_url=industry_url industry_name=industry.name %}
 <header class="article-head">
   <h1>{{ page.title }}</h1>
   {%- if page.description %}
