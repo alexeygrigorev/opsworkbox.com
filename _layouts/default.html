@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"{% if page.funnel_page == "home" %} data-surface="home"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="{% if page.funnel_page == "home" %}light{% else %}light dark{% endif %}">
   <script>if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');</script>
   {%- assign page_title = page.title | default: site.title -%}
   {%- assign page_description = page.description | default: site.description -%}
@@ -23,7 +23,7 @@
   <meta property="og:description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <link rel="icon" type="image/png" sizes="120x120" href="{{ '/assets/opsworkbox-icon.png' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/public-editorial.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/reference-design.css' | relative_url }}">
   {%- if site.data.analytics.umami_script_url != "" and site.data.analytics.umami_website_id != "" %}
   <script defer src="{{ site.data.analytics.umami_script_url }}" data-website-id="{{ site.data.analytics.umami_website_id }}" data-domains="opsworkbox.com" data-do-not-track="true"></script>
   {%- endif %}
@@ -31,8 +31,7 @@
 </head>
 <body{% if page.funnel_page %} data-funnel-page="{{ page.funnel_page }}"{% endif %}{% if page.collection == 'workflows' %} data-niche="{{ page.niche | default: page.url | split: '/' | last }}"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-masthead">
-    <div class="site-header site-width">
+  <header class="site-header site-width">
     <a class="wordmark" href="{{ '/' | relative_url }}">
       {{ site.title | escape }}
     </a>
@@ -46,7 +45,6 @@
       <a href="{{ '/course/' | relative_url }}"{% if page.section == 'course' %} aria-current="page"{% endif %}>Course</a>
     </nav>
     <a class="button button--secondary site-signin" href="{{ site.app_url }}">Sign in</a>
-    </div>
   </header>
   <main id="main" class="site-width">
     {{ content }}

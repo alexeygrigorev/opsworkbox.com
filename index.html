@@ -10,7 +10,7 @@ description: Write SOPs, save task templates, and track recurring and one-off wo
   <div class="intro__actions">
     {%- if site.workflows.size > 0 %}
     <a class="button button--primary button--lg" href="{{ '/workflows/' | relative_url }}">Read the workflow guides</a>
-    <a href="{{ site.app_url }}">Open OpsWorkbox</a>
+    <a class="intro__app-link" href="{{ site.app_url }}">Open OpsWorkbox</a>
     {%- else %}
     <a class="button button--primary button--lg" href="{{ site.app_url }}">Open OpsWorkbox</a>
     {%- endif %}
