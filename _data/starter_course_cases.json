@@ -1,0 +1,110 @@
+{
+  "cnc-rfq": {
+    "title": "Build a CNC RFQ Intake Queue",
+    "lead": "Set up an intake queue in OpsWorkbox. Send complete drawing packets to estimating and give each missing revision or supplier price an owner.",
+    "case": "RFQ-402 asks for revision C of the bracket drawing. The buyer attached revision B. A second request has the right drawing and is waiting for an anodizing price.",
+    "build": "Create an intake template that records the requested and attached revisions. Route drawing mismatches to intake and supplier pricing holds to purchasing. Draft a follow-up for a person to review.",
+    "check": "Attach revision C to RFQ-402 and confirm that estimating can take it. Then check that the plate request stays with purchasing until the anodizing price arrives.",
+    "audience": "CNC shop owners and lead estimators"
+  },
+  "marine-warranty": {
+    "title": "Reconcile Marine Warranty Credits",
+    "lead": "Match a manufacturer’s credit memo to the repair order in OpsWorkbox. When only part of a claim has been paid, the warranty desk can see how much it still needs to chase.",
+    "case": "Claim MW-42 is for 480. The credit memo shows 300.",
+    "build": "Set up a claim register that flags short credits and assigns the difference to the warranty desk.",
+    "check": "Keep MW-42 open for the missing 180. Close MW-43 against its credit memo for the full 125.",
+    "audience": "Boat dealership service and warranty teams"
+  },
+  "food-supplier-documents": {
+    "title": "Check Supplier Certificates by Site",
+    "lead": "A certificate can be current and still cover the wrong plant. Set up a check for the plant that supplies the ingredient.",
+    "case": "The oat flour comes from Plant A. Certificate CERT-16 names Plant B.",
+    "build": "Make a document register that checks the site on a certificate against the approved site for the ingredient.",
+    "check": "Hold CERT-16 for supplier QA. Give the reviewer the certificate reference and the name of the plant it should cover.",
+    "audience": "Supplier quality teams at food manufacturers"
+  },
+  "commercial-insurance-renewals": {
+    "title": "Prepare a Commercial Renewal Packet",
+    "lead": "Put the documents for one renewal into an OpsWorkbox packet. The account manager needs to know which still have to go back to the client.",
+    "case": "The equipment schedule for POL-220 covers the prior term. The location list covers the current one.",
+    "build": "Create a renewal checklist that flags an old schedule and prepares a request for the renewal desk to review.",
+    "check": "Send the old schedule to the renewal desk for client confirmation. Give the account manager the current location list to check."
+  },
+  "fire-deficiency-quotes": {
+    "title": "Prepare Fire Inspection Findings for Estimating",
+    "lead": "An inspector found a damaged light but the estimator needs the count. Set up a queue in OpsWorkbox for repairs waiting on the inspector.",
+    "case": "Page 4 of report INSP-08 lists a damaged exit light. The quantity still needs checking.",
+    "build": "Make a quote intake template that sends findings with missing quantities to the service coordinator.",
+    "check": "Hold item 12 for the inspector’s count. Send item 18, the missing tag, to estimating with its report reference."
+  },
+  "stormwater-inspection-closeout": {
+    "title": "Check Repair Evidence Before Closing a Stormwater Finding",
+    "lead": "The site lead has sent a photo of a repair. Put it beside the finding in OpsWorkbox so the inspector can record a decision.",
+    "case": "Photo 183 doesn’t show the repaired section of the barrier at the north outlet.",
+    "build": "Create a closeout task that returns incomplete evidence to the site lead and records the inspector’s decision.",
+    "check": "Keep SW-031 open for a new photo. Send the west inlet cleanup to the inspector for review."
+  },
+  "subcontractor-pay-applications": {
+    "title": "Check a Subcontractor Pay Application",
+    "lead": "Build a preflight check for a pay application in OpsWorkbox. Flag change orders that need approval before billing includes them.",
+    "case": "PAY-07 includes 3,100 for additional conduit. Change order CO-16 has no approval reference.",
+    "build": "Set up a billed-item checklist that flags a missing approval and sends the line to the project manager.",
+    "check": "Hold CO-16 for the project manager. Billing can still check the base labor against the work completed."
+  },
+  "freight-proof-of-delivery": {
+    "title": "Match Delivery Receipts to Freight Stops",
+    "lead": "Two stops on the same load can reach billing at different times. Set up a task in OpsWorkbox for each stop and its receipt.",
+    "case": "Load L-4817 has a proof reference for Bristol. The signed receipt for Bath is missing.",
+    "build": "Create a task for each stop that assigns missing proof to dispatch and sends available receipts to billing for review.",
+    "check": "Keep Bath on hold. At Bristol, have billing confirm the date and signature before releasing that stop."
+  },
+  "dental-procurement": {
+    "title": "Reconcile Dental Supply Invoices",
+    "lead": "Track a delivery from purchase order through invoice in OpsWorkbox. The practice buys gauze by the box but this supplier bills by the piece.",
+    "case": "The receipt shows four boxes of 100. Invoice INV-179 lists 400 pieces.",
+    "build": "Create an invoice check that compares units and routes pricing questions to procurement.",
+    "check": "Check whether the price on INV-179 is per box or per piece. On the glove invoice, trace credit CM-08 through accounts payable."
+  },
+  "restaurant-delivery-reconciliation": {
+    "title": "Reconcile Restaurant Delivery Payouts",
+    "lead": "Work from a delivery order to its payout in OpsWorkbox. Keep the refund with the order so someone reviewing the settlement can explain the difference.",
+    "case": "Order 208 has a refund of 5 on file. The expected payout is 18.75 and the payout in batch 57 is 13.75.",
+    "build": "Set up a check that compares the expected and actual payout and attaches the order and refund to any difference.",
+    "check": "Review the refund entries for order 208 before disputing the difference. Order 209 matches the expected payout in the same batch."
+  },
+  "grant-reimbursement-evidence": {
+    "title": "Assemble a Grant Reimbursement Packet",
+    "lead": "Build an expense register in OpsWorkbox. Attach the invoice and payment evidence to each expense before the grants analyst reviews the packet.",
+    "case": "Equipment expense EXP-078 has an invoice for 460. Its proof of payment is missing.",
+    "build": "Create an evidence check that asks the program lead for proof of payment when an expense has only an invoice.",
+    "check": "Keep EXP-078 pending. Pass the travel expense with payment reference PAY-224 to the analyst for a date check."
+  },
+  "msp-license-reconciliation": {
+    "title": "Reconcile MSP License Billing",
+    "lead": "Build a monthly seat check in OpsWorkbox. Match the distributor’s count to the customer agreement and the seats on the invoice.",
+    "case": "The distributor lists 32 Office seats on agreement AGR-14. The invoice lists 30.",
+    "build": "Match each distributor item to its customer agreement. Route a known customer’s seat difference to billing and an unknown customer to the service desk.",
+    "check": "Send the two extra Office seats to billing for review. Give the service desk the five Security seats with no customer on file."
+  },
+  "calibration-lab-intake": {
+    "title": "Check Calibration Orders Before Bench Release",
+    "lead": "Build a receiving queue in OpsWorkbox. Keep each instrument with intake until the customer’s requested scope is clear.",
+    "case": "The pressure gauge on PO-721 arrived without a requested pressure range.",
+    "build": "Make an instrument intake template that holds incomplete scope and drafts the question for the customer.",
+    "check": "Keep gauge CAL-16 at intake until the customer supplies the range. The scheduler can assign CAL-17, a multimeter whose DC voltage work is confirmed."
+  },
+  "continuing-education-credits": {
+    "title": "Reconcile Continuing Education Attendance",
+    "lead": "Make a roster in OpsWorkbox that a credit reviewer can check before issuing certificates. Start with someone who appears twice at the same session.",
+    "case": "Attendee 506 has 42 minutes on record for session 12 and a possible duplicate sign-in.",
+    "build": "Set up a person-and-session check that sends possible duplicates to the credit reviewer.",
+    "check": "Leave attendee 506’s minutes pending until the reviewer has compared both sign-ins. For attendee 507 the duplicate check is clear, so the reviewer can check eligibility."
+  },
+  "av-rental-scope-changes": {
+    "title": "Review Changes to an AV Rental Order",
+    "lead": "A client adds a microphone after the order is in. Set up a change request in OpsWorkbox that follows it from the warehouse to the person staffing sound check.",
+    "case": "For job AV-183, the extra wireless microphone is available. Sound check still needs a crew member.",
+    "build": "Make a change request template that keeps the order with the production coordinator until the crew is confirmed.",
+    "check": "Keep the extra microphone on hold for crew confirmation. Route the earlier rehearsal time to the project manager for client approval."
+  }
+}

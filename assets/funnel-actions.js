@@ -23,6 +23,7 @@
     workflow_tool_completed: 'workflow_tool_completed',
     course_preview_click: 'course_preview_click',
     course_preview_view: 'course_preview_view',
+    starter_offer_click: 'starter_offer_click',
     maven_cohort_click: 'maven_cohort_click'
   };
 
@@ -184,6 +185,38 @@
         preselect.value = requested;
         preselect.closest('[data-workflow-picker]').hidden = false;
       }
+    }
+    var courseCases = document.getElementById('course-cases');
+    var projects = courseCases ? JSON.parse(courseCases.textContent) : {};
+    var project = courseNiche && projects[courseNiche];
+    if (project) {
+      document.querySelectorAll('[data-course-field]').forEach(function (element) {
+        var value = project[element.getAttribute('data-course-field')];
+        if (value) element.textContent = value;
+      });
+      var audience = document.querySelector('[data-course-audience]');
+      if (project.audience && audience) audience.textContent = 'For ' + project.audience;
+      var artwork = document.getElementById('course-project-art');
+      if (artwork) {
+        artwork.querySelector('img').src = '/assets/illustrations/' + courseNiche + '.webp';
+        artwork.hidden = false;
+      }
+    }
+    if (courseNiche && preselect) preselect.closest('[data-workflow-picker]').hidden = true;
+
+    var buy = document.querySelector('[data-course-buy]');
+    var enrollment = document.getElementById('course-enrollment');
+    if (buy && enrollment) {
+      var offerTracked = false;
+      buy.addEventListener('click', function () {
+        enrollment.showModal();
+        enrollment.querySelector('h2').focus();
+        if (!offerTracked) {
+          offerTracked = true;
+          track('starter_offer_click', courseNiche);
+        }
+      });
+      enrollment.addEventListener('close', function () { buy.focus(); });
     }
     track('course_preview_view', courseNiche);
   }

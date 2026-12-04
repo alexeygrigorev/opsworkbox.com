@@ -1,33 +1,53 @@
 ---
 layout: default
-title: Automate one workflow
-description: Document a recurring job, save it as an OpsWorkbox template, and build and test an automation for one step.
+title: Automate One Workflow
+description: Build a reusable OpsWorkbox template, automate one decision or follow-up, and test it on a worked example.
 section: course
 funnel_page: course
 ---
-<article class="article">
+<article class="article course-offer">
   <header class="article-head">
-    <h1>Automate one workflow</h1>
-    <p class="dek">Pick one job your team repeats. Write down how it works, then automate and test one step in OpsWorkbox.</p>
-    {%- if site.data.lead_api.base_url != "" %}
-    <p class="course-hero-action"><a class="button button--primary" href="#course-enrollment">Get enrollment updates <span aria-hidden="true">↓</span></a></p>
-    {%- endif %}
+    <p class="course-audience" data-course-audience>For teams that own a recurring operations job</p>
+    <h1 data-course-field="title">Automate One Workflow</h1>
+    <p class="dek" data-course-field="lead">Build a reusable task template in OpsWorkbox. Automate one check or follow-up, then test it on two cases before you hand it over.</p>
+    <div class="course-price">
+      <p><strong>US${{ site.data.starter_course.price_usd }}</strong> <span>One-time course price per team</span></p>
+      {%- if site.data.lead_api.base_url != "" %}
+      <button class="button button--primary button--lg" type="button" data-course-buy aria-haspopup="dialog" aria-controls="course-enrollment">Buy course</button>
+      <noscript><p>Enable JavaScript to open the enrollment form.</p></noscript>
+      {%- endif %}
+    </div>
   </header>
   <script type="application/json" id="course-workflows">{{ site.data.course_workflows | jsonify }}</script>
-  <div class="prose">
-    <h2>In the course</h2>
-    <p>Write down what kicks the job off, the steps, who does each one and when it's finished. Save it in OpsWorkbox as a task template. Automate one step and run it once.</p>
+  <script type="application/json" id="course-cases">{{ site.data.starter_course_cases | jsonify }}</script>
+
+  <div class="prose course-project">
+    <h2>Course project</h2>
+    <p data-course-field="case">Start with a recurring job that has a clear point of entry and a handoff. Bring a redacted example or work from the supplied practice case.</p>
+    <p data-course-field="build">Make an OpsWorkbox task template that records the evidence, assigns an owner, and runs a check before the next handoff.</p>
+    <figure id="course-project-art" class="article-art" hidden>
+      <img width="1080" height="720" alt="" decoding="async">
+    </figure>
+    <h2>What you’ll learn</h2>
+    <ol class="course-outline">
+      <li><strong>Document the handoff.</strong> Use a completed case to write down what starts the job, what to check, and who takes it next.</li>
+      <li><strong>Set up the template.</strong> Save the task in OpsWorkbox and add the rule that holds a case or drafts a follow-up when evidence is missing.</li>
+      <li><strong>Test both paths.</strong> <span data-course-field="check">Run one case that can move and one that needs a person to act. Write down what the next operator needs to do.</span></li>
+    </ol>
+    <p>You’ll leave with a reusable task template, a tested check or follow-up, and written instructions a colleague can use.</p>
   </div>
+
   {%- if site.data.lead_api.base_url != "" %}
-  <section class="notify" id="course-enrollment" aria-labelledby="notify-heading">
-    <h2 id="notify-heading">Get notified</h2>
-    <p data-hide-on-success>Leave your email for an enrollment update.</p>
-    {% assign notify_intent = "starter_course" %}{% include notify-form.html intent=notify_intent show_workflow=true explicit_submit_consent=true consent_version="2026-12-notify" %}
-  </section>
-  {%- else %}
-  <div class="callout callout--info prelaunch">
-    <p>For enrollment updates, visit the program on Maven.{% if site.workflows.size > 0 %} For now have a look at the <a href="{{ '/workflows/' | relative_url }}">workflow guides</a>.{% endif %}</p>
-  </div>
+  <dialog id="course-enrollment" class="course-waitlist" aria-labelledby="course-waitlist-heading" aria-describedby="course-waitlist-description">
+    <form method="dialog" class="course-waitlist-close">
+      <button type="submit" class="button" aria-label="Close waitlist">×</button>
+    </form>
+    <h2 id="course-waitlist-heading" tabindex="-1">Join the course waitlist</h2>
+    <p class="course-waitlist-project" data-course-field="title">Automate One Workflow</p>
+    <p id="course-waitlist-description" data-hide-on-success>Enrollment is closed. Leave your email and we’ll let you know when you can buy the course. There’s no charge to join the waitlist.</p>
+    {% include notify-form.html intent="starter_course" show_workflow=true explicit_submit_consent=true consent_version="2026-12-notify" submit_label="Join waitlist" success_message="You’re on the waitlist. We’ll email you when enrollment opens." %}
+    <p class="course-waitlist-privacy"><a href="{{ '/privacy/' | relative_url }}">Privacy policy</a></p>
+  </dialog>
   {%- endif %}
-  <p class="article-foot">We also run a live cohort on Maven, the <a href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">{{ site.maven_program_name }}</a>.</p>
+  <p class="article-foot">For a live course that covers running a wider business operating system, see the <a href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">{{ site.maven_program_name }}</a> on Maven.</p>
 </article>

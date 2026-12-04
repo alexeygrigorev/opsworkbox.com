@@ -19,3 +19,5 @@ Build the site and open the homepage, each index, the articles, the course and c
 ## Workflow directory
 
 The homepage's first action opens Operations by industry. The directory starts with 15 links named for the reader's business. Each link jumps to its own niche, with the matching workflow guide and directly relevant articles. Preserve this distinction when adding a niche. Put its directory name and article links in `_data/workflow_map.yml`, with the same `niche` value used by its guide and course attribution.
+
+After each push, inspect the deployed pages in Chromium at 360, 768, and 1280 pixels. Open the reported route and its related pages, and scroll through each changed section. Check the gaps around headings and dividers, alignment with the masthead, clipping, horizontal overflow, responsive images, and the states behind each primary action. Save the screenshots and verify the live result after any correction.

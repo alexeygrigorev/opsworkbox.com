@@ -37,12 +37,12 @@ submitting the form is not a lead by itself.
   </div>
   {%- endunless %}
   <div class="notify-form__actions">
-    <button class="button button--primary button--lg" type="submit" data-notify-submit>Notify me</button>
+    <button class="button button--primary button--lg" type="submit" data-notify-submit>{{ include.submit_label | default: "Notify me" | escape }}</button>
     <div data-notify-status role="status" aria-live="polite"></div>
   </div>
 </form>
 <div class="callout callout--success" data-notify-done tabindex="-1" hidden>
-  <p>You're on the list for enrollment updates.</p>
+  <p>{{ include.success_message | default: "You're on the list for enrollment updates." | escape }}</p>
 </div>
 {%- unless include.explicit_submit_consent %}<noscript>{% endunless %}
   <div class="callout callout--info" data-lead-fallback>
