@@ -1,8 +1,6 @@
 {%- comment -%}Params: parent_title, parent_url. Current page is the last crumb.{%- endcomment -%}
 <nav class="crumbs" aria-label="Breadcrumb">
   <a href="{{ include.parent_url | relative_url }}">{{ include.parent_title }}</a>
-  <span aria-hidden="true">/</span>
-  <span aria-current="page">{{ page.title }}</span>
 </nav>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[

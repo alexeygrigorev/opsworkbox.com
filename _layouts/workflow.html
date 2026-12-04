@@ -4,7 +4,7 @@ layout: default
 <article class="article">
   {% include article-head.html %}
   {%- if page.worksheet_file %}
-  <p class="article-foot worksheet-download"><a href="{{ page.worksheet_file | relative_url }}" download data-funnel-event="worksheet_download_click" class="dk-button dk-button--primary dk-button--lg">Download the Excel worksheet</a></p>
+  <p class="article-foot worksheet-download"><a href="{{ page.worksheet_file | relative_url }}" download data-funnel-event="worksheet_download_click" class="button button--primary button--lg">Download the Excel worksheet</a></p>
   {%- endif %}
   <div class="prose">
     {{ content }}
@@ -22,15 +22,14 @@ layout: default
     <p class="worksheet__hint">Tick things off as you go, but the ticks aren't saved.</p>
     <ol class="worksheet__list">
       {%- for step in page.worksheet %}
-      <li><label class="dk-check"><input type="checkbox"> <span>{{ step | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></label></li>
+      <li><label class="check"><input type="checkbox"> <span>{{ step | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></label></li>
       {%- endfor %}
     </ol>
   </section>
   {%- endif %}
   <section class="next-step" aria-labelledby="next-step">
     <h2 id="next-step">Automate one step of this</h2>
-    <p>The course is still being prepared.</p>
-    <a class="dk-button {% if page.worksheet_file %}dk-button--secondary{% else %}dk-button--primary{% endif %} dk-button--lg" href="{{ '/course/' | relative_url }}?workflow={{ page.niche | default: page.url | split: '/' | last }}" data-funnel-event="course_preview_click">See the course plan</a>
+    <a class="button {% if page.worksheet_file %}button--secondary{% else %}button--primary{% endif %} button--lg" href="{{ '/course/' | relative_url }}?workflow={{ page.niche | default: page.url | split: '/' | last }}" data-funnel-event="course_preview_click">See the course plan</a>
   </section>
   {%- if page.sources %}
   <section class="prose sources" aria-labelledby="sources">

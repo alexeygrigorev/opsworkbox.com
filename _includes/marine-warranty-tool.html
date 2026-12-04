@@ -1,28 +1,28 @@
 <section class="prose workflow-tool" aria-labelledby="marine-credit-check">
   <h2 id="marine-credit-check">Marine Warranty Credit Check</h2>
   <p>Compare one warranty claim with the credits posted to it. Use USD and total the matching credit memos before entering them.</p>
-  <form id="credit-form" class="dk-stack" hidden>
+  <form id="credit-form" class="stack" hidden>
     <div>
-      <label class="dk-label" for="claimed">Claim amount</label>
-      <input id="claimed" class="dk-input" inputmode="decimal" maxlength="24" autocomplete="off" required>
+      <label class="label" for="claimed">Claim amount</label>
+      <input id="claimed" class="input" inputmode="decimal" maxlength="24" autocomplete="off" required>
     </div>
     <div>
-      <label class="dk-label" for="approved">Approval amount (optional)</label>
-      <input id="approved" class="dk-input" inputmode="decimal" maxlength="24" autocomplete="off" aria-describedby="approval-hint">
+      <label class="label" for="approved">Approval amount (optional)</label>
+      <input id="approved" class="input" inputmode="decimal" maxlength="24" autocomplete="off" aria-describedby="approval-hint">
       <small id="approval-hint">Leave blank if you have no approval on file.</small>
     </div>
     <div>
-      <label class="dk-label" for="posted">Credit memo total</label>
-      <input id="posted" class="dk-input" inputmode="decimal" maxlength="24" autocomplete="off" aria-describedby="credit-total-hint" required>
+      <label class="label" for="posted">Credit memo total</label>
+      <input id="posted" class="input" inputmode="decimal" maxlength="24" autocomplete="off" aria-describedby="credit-total-hint" required>
       <small id="credit-total-hint">Enter 0 if you checked and found no posted credit.</small>
     </div>
-    <div class="dk-cluster">
-      <button class="dk-button dk-button--secondary" type="submit">Check credit</button>
-      <button class="dk-button" type="button" id="sample">Load example</button>
+    <div class="cluster">
+      <button class="button button--secondary" type="submit">Check credit</button>
+      <button class="button" type="button" id="sample">Load example</button>
     </div>
   </form>
   <div aria-live="polite" aria-atomic="true">
-    <div id="marine-credit-result" class="dk-callout dk-callout--info" hidden></div>
+    <div id="marine-credit-result" class="callout callout--info" hidden></div>
   </div>
   <script defer src="{{ '/assets/workflow-tools/marine-warranty.js' | relative_url }}"></script>
 </section>

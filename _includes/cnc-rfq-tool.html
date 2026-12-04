@@ -1,31 +1,31 @@
 <section class="prose workflow-tool" aria-labelledby="cnc-rfq-check" data-cnc-rfq-tool>
   <h2 id="cnc-rfq-check">Check Drawing Revision and Outside Pricing</h2>
   <p>Try the bracket or plate from the worksheet. For your own RFQ, enter both revisions and choose the outside price status.</p>
-  <form id="cnc-rfq-form" class="dk-stack" hidden>
+  <form id="cnc-rfq-form" class="stack" hidden>
     <div>
-      <label class="dk-label" for="cnc-rfq-requested">Revision in the buyer's email</label>
-      <input id="cnc-rfq-requested" class="dk-input" type="text" maxlength="24" autocomplete="off">
+      <label class="label" for="cnc-rfq-requested">Revision in the buyer's email</label>
+      <input id="cnc-rfq-requested" class="input" type="text" maxlength="24" autocomplete="off">
     </div>
     <div>
-      <label class="dk-label" for="cnc-rfq-received">Revision on the attached drawing</label>
-      <input id="cnc-rfq-received" class="dk-input" type="text" maxlength="24" autocomplete="off">
+      <label class="label" for="cnc-rfq-received">Revision on the attached drawing</label>
+      <input id="cnc-rfq-received" class="input" type="text" maxlength="24" autocomplete="off">
     </div>
     <div>
-      <label class="dk-label" for="cnc-rfq-price">Outside price</label>
-      <select id="cnc-rfq-price" class="dk-select">
+      <label class="label" for="cnc-rfq-price">Outside price</label>
+      <select id="cnc-rfq-price" class="select">
         <option value="">Unconfirmed</option>
         <option value="not-needed">No outside work</option>
         <option value="waiting">Waiting for the supplier's price</option>
         <option value="received">Price received</option>
       </select>
     </div>
-    <div class="dk-cluster">
-      <button class="dk-button dk-button--secondary" type="submit">Check the RFQ</button>
-      <button class="dk-button" type="button" data-example="bracket">Try the bracket</button>
-      <button class="dk-button" type="button" data-example="plate">Try the plate</button>
+    <div class="cluster">
+      <button class="button button--secondary" type="submit">Check the RFQ</button>
+      <button class="button" type="button" data-example="bracket">Try the bracket</button>
+      <button class="button" type="button" data-example="plate">Try the plate</button>
     </div>
   </form>
-  <div id="cnc-rfq-result" class="dk-callout dk-callout--info" aria-live="polite" hidden>
+  <div id="cnc-rfq-result" class="callout callout--info" aria-live="polite" hidden>
     <div>
       <h3 tabindex="-1" id="cnc-rfq-status"></h3>
       <ul id="cnc-rfq-owners"></ul>

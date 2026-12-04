@@ -1,15 +1,14 @@
 ---
 layout: default
 title: Automate one workflow
-description: A small course we're still putting together. Pick one job your team keeps doing, write down how it's done and automate one step of it.
+description: Document a recurring job, save it as an OpsWorkbox template, and build and test an automation for one step.
 section: course
 funnel_page: course
 ---
 <article class="article">
   <header class="article-head">
-    <p class="article-badge"><span class="dk-badge dk-badge--info">Being prepared</span></p>
     <h1>Automate one workflow</h1>
-    <p class="dek">A small course we're still putting together. You pick one job your team keeps doing, a dental supply order for example, write down how it's done and automate one step of it.</p>
+    <p class="dek">Pick one job your team repeats. Write down how it works, then automate and test one step in OpsWorkbox.</p>
   </header>
   <script type="application/json" id="course-workflows">{{ site.data.course_workflows | jsonify }}</script>
   <div class="prose">
@@ -19,12 +18,12 @@ funnel_page: course
   {%- if site.data.lead_api.base_url != "" %}
   <section class="notify" aria-labelledby="notify-heading">
     <h2 id="notify-heading">Get notified</h2>
-    <p data-hide-on-success>The course is still being prepared, leave us your email so we'll contact you when it's ready.</p>
+    <p data-hide-on-success>Leave your email for an enrollment update.</p>
     {% assign notify_intent = "starter_course" %}{% include notify-form.html intent=notify_intent show_workflow=true explicit_submit_consent=true consent_version="2026-12-notify" %}
   </section>
   {%- else %}
-  <div class="dk-callout dk-callout--info prelaunch">
-    <p>The course is still being prepared and the sign-up form isn't open yet.{% if site.workflows.size > 0 %} For now have a look at the <a href="{{ '/workflows/' | relative_url }}">workflow guides</a>.{% endif %}</p>
+  <div class="callout callout--info prelaunch">
+    <p>For enrollment updates, visit the program on Maven.{% if site.workflows.size > 0 %} For now have a look at the <a href="{{ '/workflows/' | relative_url }}">workflow guides</a>.{% endif %}</p>
   </div>
   {%- endif %}
   <p class="article-foot">We also run a live cohort on Maven, the <a href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">{{ site.maven_program_name }}</a>.</p>

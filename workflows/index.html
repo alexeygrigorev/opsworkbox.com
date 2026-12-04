@@ -17,13 +17,13 @@ funnel_page: workflows
   {%- if group.name != "" %}
   <h2 id="group-{{ forloop.index }}">{{ group.name }}</h2>
   {%- else %}
-  <h2 id="group-{{ forloop.index }}" class="dk-visually-hidden">All workflows</h2>
+  <h2 id="group-{{ forloop.index }}" class="visually-hidden">All workflows</h2>
   {%- endif %}
   {% include doc-list.html docs=group.items %}
 </section>
 {%- endfor %}
 {%- else %}
-<div class="dk-callout dk-callout--info prelaunch">
+<div class="callout callout--info prelaunch">
   <p>We're still reviewing the first guides, they'll show up here soon.</p>
 </div>
 {%- endif %}

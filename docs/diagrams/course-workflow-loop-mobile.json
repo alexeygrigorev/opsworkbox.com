@@ -1,0 +1,95 @@
+{
+  "title": "Map, Specify, Build, Prove, Run",
+  "description": "If a test fails because there's no rule for that case, keep the test case and go back to Specify.",
+  "style": "default",
+  "canvas": {
+    "width": 600,
+    "height": 915,
+    "background": "transparent"
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 228,
+    "card_height": 95,
+    "font_scale": 1.9602272727272727,
+    "fixed_icon_axis": false
+  },
+  "nodes": [
+    {
+      "id": "map",
+      "title": "Map",
+      "color": "blue",
+      "x": 31,
+      "y": 32
+    },
+    {
+      "id": "specify",
+      "title": "Specify",
+      "color": "purple",
+      "x": 31,
+      "y": 203
+    },
+    {
+      "id": "build",
+      "title": "Build",
+      "color": "purple",
+      "x": 31,
+      "y": 373
+    },
+    {
+      "id": "prove",
+      "title": "Prove",
+      "color": "purple",
+      "x": 31,
+      "y": 544
+    },
+    {
+      "id": "run",
+      "title": "Run",
+      "color": "green",
+      "x": 31,
+      "y": 770
+    },
+    {
+      "id": "rule",
+      "title": "Save case",
+      "color": "red",
+      "x": 348,
+      "y": 373,
+      "width": 222
+    }
+  ],
+  "edges": [
+    {
+      "from": "map",
+      "to": "specify"
+    },
+    {
+      "from": "specify",
+      "to": "build"
+    },
+    {
+      "from": "build",
+      "to": "prove"
+    },
+    {
+      "from": "prove",
+      "to": "run"
+    },
+    {
+      "from": "prove",
+      "to": "rule",
+      "route": "orthogonal",
+      "from_anchor": "right",
+      "to_anchor": "bottom",
+      "label": "No rule"
+    },
+    {
+      "from": "rule",
+      "to": "specify",
+      "route": "orthogonal",
+      "from_anchor": "top",
+      "to_anchor": "right"
+    }
+  ]
+}

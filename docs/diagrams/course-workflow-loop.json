@@ -1,0 +1,101 @@
+{
+  "title": "Map, Specify, Build, Prove, Run",
+  "description": "If a test fails because there's no rule for that case, keep the test case and go back to Specify.",
+  "style": "default",
+  "canvas": {
+    "width": 600,
+    "height": 620,
+    "background": "transparent"
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 260,
+    "card_height": 86,
+    "font_scale": 1.15,
+    "fixed_icon_axis": false
+  },
+  "nodes": [
+    {
+      "id": "map",
+      "title": "Map",
+      "subtitle": "Trace one real case",
+      "color": "blue",
+      "x": 32,
+      "y": 32
+    },
+    {
+      "id": "specify",
+      "title": "Specify",
+      "subtitle": "Write the routing rules",
+      "color": "purple",
+      "x": 32,
+      "y": 150
+    },
+    {
+      "id": "build",
+      "title": "Build",
+      "subtitle": "Connect sample input",
+      "color": "purple",
+      "x": 32,
+      "y": 268
+    },
+    {
+      "id": "prove",
+      "title": "Prove",
+      "subtitle": "Check sample cases",
+      "color": "purple",
+      "x": 32,
+      "y": 386
+    },
+    {
+      "id": "run",
+      "title": "Run",
+      "subtitle": "Give it an owner",
+      "color": "green",
+      "x": 32,
+      "y": 504
+    },
+    {
+      "id": "rule",
+      "title": "Save case",
+      "subtitle": "Input and result",
+      "color": "red",
+      "x": 330,
+      "y": 268,
+      "width": 238
+    }
+  ],
+  "edges": [
+    {
+      "from": "map",
+      "to": "specify"
+    },
+    {
+      "from": "specify",
+      "to": "build"
+    },
+    {
+      "from": "build",
+      "to": "prove"
+    },
+    {
+      "from": "prove",
+      "to": "run"
+    },
+    {
+      "from": "prove",
+      "to": "rule",
+      "route": "orthogonal",
+      "from_anchor": "right",
+      "to_anchor": "bottom",
+      "label": "Rule missing"
+    },
+    {
+      "from": "rule",
+      "to": "specify",
+      "route": "orthogonal",
+      "from_anchor": "top",
+      "to_anchor": "right"
+    }
+  ]
+}

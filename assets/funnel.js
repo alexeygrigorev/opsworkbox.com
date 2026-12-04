@@ -245,7 +245,7 @@
     function showError(key) {
       status.textContent = '';
       var box = document.createElement('div');
-      box.className = 'dk-callout dk-callout--danger';
+      box.className = 'callout callout--danger';
       box.setAttribute('role', 'alert');
       var p = document.createElement('p');
       p.textContent = MESSAGES[key];

@@ -1,0 +1,69 @@
+{
+  "title": "CNC RFQ intake",
+  "description": "Compare the requested revision with the attached drawing. A mismatch goes back to the buyer. A match moves to the outside-work check.",
+  "style": "default",
+  "canvas": {
+    "width": 600,
+    "height": 600,
+    "background": "transparent"
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 249,
+    "card_height": 95,
+    "font_scale": 1.9602272727272727,
+    "fixed_icon_axis": false
+  },
+  "nodes": [
+    {
+      "id": "email",
+      "title": "RFQ email",
+      "color": "blue",
+      "x": 176,
+      "y": 34
+    },
+    {
+      "id": "check",
+      "title": "Revision check",
+      "color": "purple",
+      "x": 176,
+      "y": 208
+    },
+    {
+      "id": "hold",
+      "title": "Ask the buyer",
+      "color": "red",
+      "x": 20,
+      "y": 455
+    },
+    {
+      "id": "estimate",
+      "title": "Outside work",
+      "color": "green",
+      "x": 331,
+      "y": 455
+    }
+  ],
+  "edges": [
+    {
+      "from": "email",
+      "to": "check"
+    },
+    {
+      "from": "check",
+      "to": "hold",
+      "route": "orthogonal",
+      "from_anchor": "bottom",
+      "to_anchor": "top",
+      "label": "Mismatch"
+    },
+    {
+      "from": "check",
+      "to": "estimate",
+      "route": "orthogonal",
+      "from_anchor": "bottom",
+      "to_anchor": "top",
+      "label": "Match"
+    }
+  ]
+}

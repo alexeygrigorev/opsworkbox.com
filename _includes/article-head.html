@@ -10,9 +10,9 @@
   <p class="dek">{{ page.description }}</p>
   {%- endif %}
   {%- if page.author and page.date %}
-  <p class="byline">{{ page.author }} · <time class="dk-mono" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %b %Y' }}</time>{% if page.last_modified_at %} · updated <time class="dk-mono" datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: '%-d %b %Y' }}</time>{% endif %}</p>
+  <p class="byline">{{ page.author }} · <time class="mono" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %b %Y' }}</time>{% if page.last_modified_at %} · updated <time class="mono" datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: '%-d %b %Y' }}</time>{% endif %}</p>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"author":{"@type":"Person","name":{{ page.author | jsonify }}},"datePublished":{{ page.date | date: '%Y-%m-%d' | jsonify }}{% if page.last_modified_at %},"dateModified":{{ page.last_modified_at | date: '%Y-%m-%d' | jsonify }}{% endif %},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"publisher":{"@type":"Organization","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }}}}
+  {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"author":{"@type":{% if page.author == site.title %}"Organization"{% else %}"Person"{% endif %},"name":{{ page.author | jsonify }}},"datePublished":{{ page.date | date: '%Y-%m-%d' | jsonify }}{% if page.last_modified_at %},"dateModified":{{ page.last_modified_at | date: '%Y-%m-%d' | jsonify }}{% endif %},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"publisher":{"@type":"Organization","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }}}}
   </script>
   {%- endif %}
 </header>

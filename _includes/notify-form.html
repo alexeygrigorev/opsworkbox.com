@@ -5,16 +5,16 @@ set. A lead exists only after the collector answers 2xx; opening or
 submitting the form is not a lead by itself.
 {%- endcomment -%}
 {%- assign consent_version = include.consent_version | default: site.data.lead_api.consent_version -%}
-<form class="notify-form dk-stack" data-lead-form data-intent="{{ include.intent }}" data-endpoint="{{ site.data.lead_api.base_url }}/signup" data-consent-version="{{ consent_version }}"{% if include.explicit_submit_consent %} data-submit-consent{% endif %} novalidate hidden>
+<form class="notify-form stack" data-lead-form data-intent="{{ include.intent }}" data-endpoint="{{ site.data.lead_api.base_url }}/signup" data-consent-version="{{ consent_version }}"{% if include.explicit_submit_consent %} data-submit-consent{% endif %} novalidate hidden>
   <div>
-    <label class="dk-label" for="notify-email-{{ include.intent }}">Email</label>
-    <input class="dk-input" id="notify-email-{{ include.intent }}" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="notify-email-error-{{ include.intent }}">
-    <p class="dk-field-error" id="notify-email-error-{{ include.intent }}" data-field-error="email" hidden>That doesn't look like an email address.</p>
+    <label class="label" for="notify-email-{{ include.intent }}">Email</label>
+    <input class="input" id="notify-email-{{ include.intent }}" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="notify-email-error-{{ include.intent }}">
+    <p class="field-error" id="notify-email-error-{{ include.intent }}" data-field-error="email" hidden>That doesn't look like an email address.</p>
   </div>
   {%- if include.show_workflow %}
   <div data-workflow-picker{% if site.workflows.size == 0 %} hidden{% endif %}>
-    <label class="dk-label" for="notify-workflow">Workflow you want to automate</label>
-    <select class="dk-select" id="notify-workflow" name="niche" data-workflow-select>
+    <label class="label" for="notify-workflow">Workflow you want to automate</label>
+    <select class="select" id="notify-workflow" name="niche" data-workflow-select>
       <option value="">Not sure yet</option>
       {%- assign sorted_workflows = site.workflows | sort: "title" %}
       {%- for wf in sorted_workflows %}
@@ -29,23 +29,23 @@ submitting the form is not a lead by itself.
   </div>
   {%- unless include.explicit_submit_consent %}
   <div>
-  <label class="dk-check notify-form__consent">
+  <label class="check notify-form__consent">
     <input type="checkbox" name="consent" required aria-describedby="notify-consent-error-{{ include.intent }}">
-    <span>{% if include.intent == "maven_cohort" %}Email me when enrollment for the next cohort opens.{% else %}Email me when the course is ready.{% endif %} No other mail.</span>
+    <span>Email me about enrollment. No other mail.</span>
   </label>
-  <p class="dk-field-error" id="notify-consent-error-{{ include.intent }}" data-field-error="consent" hidden>Tick the checkbox too, otherwise we can't email you.</p>
+  <p class="field-error" id="notify-consent-error-{{ include.intent }}" data-field-error="consent" hidden>Tick the checkbox too, otherwise we can't email you.</p>
   </div>
   {%- endunless %}
   <div class="notify-form__actions">
-    <button class="dk-button dk-button--primary dk-button--lg" type="submit" data-notify-submit>Notify me</button>
+    <button class="button button--primary button--lg" type="submit" data-notify-submit>Notify me</button>
     <div data-notify-status role="status" aria-live="polite"></div>
   </div>
 </form>
-<div class="dk-callout dk-callout--success" data-notify-done tabindex="-1" hidden>
-  <p>All set, we'll email you {% if include.intent == "maven_cohort" %}when enrollment for the next cohort opens{% else %}when the course is ready{% endif %}.</p>
+<div class="callout callout--success" data-notify-done tabindex="-1" hidden>
+  <p>You're on the list for enrollment updates.</p>
 </div>
 {%- unless include.explicit_submit_consent %}<noscript>{% endunless %}
-  <div class="dk-callout dk-callout--info" data-lead-fallback>
+  <div class="callout callout--info" data-lead-fallback>
     <p>This form only works with JavaScript on, so turn it on and reload the page.</p>
   </div>
 {%- unless include.explicit_submit_consent %}</noscript>{% endunless %}

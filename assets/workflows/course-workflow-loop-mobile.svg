@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="915" viewBox="0 0 600 915" role="img" aria-labelledby="title desc">
+  <title id="title">Map, Specify, Build, Prove, Run</title>
+  <desc id="desc">If a test fails because there&#x27;s no rule for that case, keep the test case and go back to Specify.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1c2027" flood-opacity="0"/>
+    </filter>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#586671"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#0969da"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#0969da"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#586671"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a1293b"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a1293b"/></marker>
+
+    <style>
+      text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2328; }
+      symbol [stroke] { vector-effect: non-scaling-stroke; }
+      .node rect { stroke-width: 2; }
+      .node-boundary rect { stroke-width: 2; stroke-dasharray: 8 8; }
+      .boundary-title { font-size: 16px; font-weight: 750; text-anchor: start; }
+      .node-title { font-weight: 750; text-anchor: middle; }
+      .node-title.icon-copy { text-anchor: start; }
+      .node-subtitle { font-weight: 500; fill: #465362; text-anchor: middle; }
+      .eyebrow { font-weight: 750; letter-spacing: 1px; fill: #465362; text-anchor: middle; }
+      .mention-icon { font-size: 27px; font-weight: 750; text-anchor: middle; }
+      .standalone-mention { font-size: 52px; font-weight: 750; text-anchor: middle; }
+      .icon-node-title { font-size: 16px; font-weight: 750; text-anchor: middle; }
+      .edge { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-label rect { stroke-width: 2; }
+      .edge-label text { font-size: 26px; font-weight: 750; text-anchor: middle; dominant-baseline: central; }
+      .divider { stroke: #586671; stroke-width: 2; stroke-dasharray: 6 8; stroke-linecap: round; }
+      .center-annotation { fill: #fcfcf8; stroke: none; }
+      .center-title { font-weight: 800; letter-spacing: 0.08em; fill: #1c2027; text-anchor: middle; }
+      .center-detail { font-weight: 600; fill: #465362; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="600" height="915" fill="transparent"/>
+
+  <path class="edge" d="M145 127L145 203" stroke="#586671" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M145 298L145 373" stroke="#586671" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M145 468L145 544" stroke="#586671" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M145 639L145 770" stroke="#586671" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M259 591.5L459 591.5L459 468" stroke="#586671" marker-end="url(#arrow-gray)"/>
+  <g class="edge-label" transform="translate(459 591.5)">
+    <rect x="-57" y="-21" width="114" height="42" rx="10" fill="#ffffff" stroke="#586671"/>
+    <text fill="#586671">No rule</text>
+  </g>
+  <path class="edge" d="M459 373L459 250.5L259 250.5" stroke="#586671" marker-end="url(#arrow-gray)"/>
+
+  <g class="node node-blue" transform="translate(31 32)" filter="url(#shadow)">
+    <rect width="228" height="95" rx="18" fill="#ffffff" stroke="#0969da"/>
+    <text class="node-title" x="114" y="54.84" font-size="34">Map</text>
+  </g>
+  <g class="node node-purple" transform="translate(31 203)" filter="url(#shadow)">
+    <rect width="228" height="95" rx="18" fill="#ffffff" stroke="#0969da"/>
+    <text class="node-title" x="114" y="54.84" font-size="34">Specify</text>
+  </g>
+  <g class="node node-purple" transform="translate(31 373)" filter="url(#shadow)">
+    <rect width="228" height="95" rx="18" fill="#ffffff" stroke="#0969da"/>
+    <text class="node-title" x="114" y="54.84" font-size="34">Build</text>
+  </g>
+  <g class="node node-purple" transform="translate(31 544)" filter="url(#shadow)">
+    <rect width="228" height="95" rx="18" fill="#ffffff" stroke="#0969da"/>
+    <text class="node-title" x="114" y="54.84" font-size="34">Prove</text>
+  </g>
+  <g class="node node-green" transform="translate(31 770)" filter="url(#shadow)">
+    <rect width="228" height="95" rx="18" fill="#ffffff" stroke="#586671"/>
+    <text class="node-title" x="114" y="54.84" font-size="34">Run</text>
+  </g>
+  <g class="node node-red" transform="translate(348 373)" filter="url(#shadow)">
+    <rect width="222" height="95" rx="18" fill="#ffffff" stroke="#a1293b"/>
+    <text class="node-title" x="111" y="54.84" font-size="34">Save case</text>
+  </g>
+</svg>
