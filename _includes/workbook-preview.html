@@ -1,7 +1,7 @@
 {%- assign workbook_slug = page.worksheet_file | split: '/' | last | remove: '.xlsx' -%}
 {%- assign workbook_preview = site.data.workbook_previews[workbook_slug] -%}
 {%- if workbook_preview %}
-<section class="workbook-preview" aria-labelledby="workbook-preview-heading">
+<section id="workbook-preview" class="workbook-preview" aria-labelledby="workbook-preview-heading">
   <h2 id="workbook-preview-heading">Preview the Excel worksheet</h2>
   <figure>
     <div class="workbook-preview__sheet" tabindex="0" role="region" aria-label="Worked example with horizontally scrollable columns">
