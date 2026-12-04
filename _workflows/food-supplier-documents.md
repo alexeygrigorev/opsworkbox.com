@@ -18,9 +18,14 @@ When a file arrives, read the plant and document type from the file. Record what
 
 ## Work through CERT-16 and SPEC-08
 
-The Worked example tab contains two files from the same oat flour supplier. Certificate CERT-16 lists Plant B. Keep the certificate row on hold, note which plant appears on the file, and ask for the certificate that covers Plant A. Give the request to the person who'll contact the supplier. Keep the file reference so a colleague can tell which attachment prompted that request.
-
-Specification SPEC-08 names Plant A. Record that match and pass the specification to QA to check whether the revision applies to the oat flour. Keep the two rows separate when you update the register. A reviewed specification and a missing certificate can be true at the same time.
+<table class="workflow-reference" role="table">
+  <caption>Two oat flour files from the same supplier</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">File</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">CERT-16 · Certificate for Plant B</th><td role="cell">Hold. Request the certificate for Plant A. Record who will contact the supplier and keep the original file reference.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">SPEC-08 · Specification for Plant A</th><td role="cell">Pass to QA to check the revision for the oat flour. Keep the certificate request open on its separate row.</td></tr>
+  </tbody>
+</table>
 
 Try both examples in the [document check](#food-document-check). For a file of your own, enter the approved plant and required document type alongside the plant and type you read on the file. If the document type differs as well, include both details in the request for a replacement. For instance, ask for the site certificate for Plant A if you received a product specification for Plant B.
 

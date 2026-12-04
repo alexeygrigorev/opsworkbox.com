@@ -24,9 +24,16 @@ On the Worked example tab, RO-512 stays open because there's a partial credit to
 
 In the [credit check](#marine-credit-check), enter the claim and the total posted credit in USD. Add the approval if you have it on file. Leave it blank while you wait for a decision. If you've checked and found that nothing has posted, enter zero for the credit total.
 
-For RO-512, start with the $480 claim and $300 credit. The check shows a $180 difference and leaves the approval unknown. Now enter $400 as a hypothetical approval. Of the original $480, that leaves $80 outside the approval and $100 of approved credit still to collect.
-
-If the manufacturer approved $300 and accounting posted the same amount, the approved balance is zero. The $180 still matters if the warranty desk plans to ask the manufacturer to reconsider part of the approval. Keep the discussion with the claim row and assign it to the person handling the appeal. If the posted amount is higher than the approval on file, keep the claim open. Look for an updated approval or check whether the same memo covers another claim.
+<table class="workflow-reference" role="table">
+  <caption>What the approval changes on RO-512</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Approval on file</th><th scope="col" role="columnheader">What the warranty desk checks next</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Unknown</th><td role="cell">The $480 claim is $180 above the $300 posted credit. Get the manufacturer's approval before calling the difference payable.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">$400 in this example</th><td role="cell">$80 is outside the approval. $100 of the approved credit is still to collect.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">$300</th><td role="cell">The approval and credit match. Keep the other $180 with the claim if the warranty desk plans to ask for a reconsideration.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Below the posted credit</th><td role="cell">Keep the claim open. Look for an updated approval and check whether part of the memo belongs to another claim.</td></tr>
+  </tbody>
+</table>
 
 ## Leave a follow-up someone else can pick up
 

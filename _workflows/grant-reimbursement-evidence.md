@@ -17,9 +17,14 @@ Start with one reporting period on one award. Look at the actual instructions be
 
 Start a row for each expense in the Worksheet tab using the Expense ID and Amount in the ledger. Enter the Budget category assigned by the program. If a file is missing, record what you need in Next action and who will ask for it in Owner.
 
-For equipment expense EXP-078 under grant GR-17, the $460 ledger entry has invoice INV-134 and a blank Payment reference. Use Evidence missing and route the request for proof of payment to the program lead. Keep the same Expense ID when the evidence arrives. The reviewer can then connect the file to the existing charge.
-
-Travel expense EXP-079 on the same grant has a $94 ledger entry, receipt RCPT-55 and payment reference PAY-224. Keep it in Review while the grants analyst checks the expense dates against the award instructions. Record who checked the dates and what they decided.
+<table class="workflow-reference" role="table">
+  <caption>Two expenses on grant GR-17</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Ledger line</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">EXP-078 · $460 equipment</th><td role="cell">Evidence missing. INV-134 is filed and the payment reference is blank. The program lead gets the payment record for this same expense ID.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">EXP-079 · $94 travel</th><td role="cell">Review. The grants analyst checks the expense dates against the award using RCPT-55 and PAY-224, then records their decision.</td></tr>
+  </tbody>
+</table>
 
 I'd keep two views of that sheet. The first is for the coordinator and shows the held charges with the reason beside each one. The second shows the finance reviewer the proposed packet and total. If the same ledger line is split between awards, leave a link to the allocation record in the packet. When the authorized reviewer clears the request and someone submits it, file the confirmation with the version they sent.
 

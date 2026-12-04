@@ -19,9 +19,14 @@ Enter reconciliation results in the Worksheet tab using the sample rows in Worke
 
 The worksheet uses Vendor item, Customer, Agreement ID and Billing period to identify the comparison. Copy the distributor's count into Vendor seats and the draft invoice count into Billed seats. Keep an export reference with the row and note which agreement applied for that period.
 
-In the Worked example tab, SKU-Office maps to Example Advisory and agreement AGR-14 for January 2027. The vendor shows 32 seats and the draft bills 30. Keep Seat mismatch and ask the billing analyst who owns the two added seats. Check when the change took effect and how the agreement handles it before deciding whether the draft should change.
-
-A second item, SKU-Security, has five vendor seats and no matched customer or agreement. Keep it Unmapped while the service desk finds the customer and agreement for billing. If the mapping might apply to several accounts, save who approved the final choice.
+<table class="workflow-reference" role="table">
+  <caption>Two distributor lines still open</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Vendor item</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">SKU-Office · AGR-14, January 2027</th><td role="cell">Seat mismatch. The distributor lists 32 seats and the draft bills 30. The billing analyst checks the effective date and the agreement for the two added seats.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">SKU-Security · Five seats</th><td role="cell">Unmapped. The service desk finds the customer and agreement. If several mappings could apply, record who approved the final one.</td></tr>
+  </tbody>
+</table>
 
 [Write down the line-matching rule](/guides/document-a-workflow-before-automating/) with one vendor alias and one seat count that changes mid-month.
 

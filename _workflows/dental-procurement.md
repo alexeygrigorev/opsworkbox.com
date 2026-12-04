@@ -38,4 +38,12 @@ If you convert a unit on the sheet, keep the supplier's original quantity and un
 
 PO-52 ordered gloves in cartons. The clinic received three cartons and INV-180 bills four. Ask receiving whether the fourth carton arrived separately or is still due. Check for a receiving note for that delivery before deciding the invoice line needs a correction.
 
-Credit memo CM-08 is already on the workbook row. It still shows Credit pending because accounts payable needs to find where the credit posted. Give accounts payable the purchase order, invoice and memo references so they can match it to the right clinic. Record the posting once confirmed and leave the reason for the quantity difference with the original invoice line.
+<table class="workflow-reference" role="table">
+  <caption>What to give accounts payable</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Record</th><th scope="col" role="columnheader">Where it fits</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">PO-52</th><td role="cell">Identifies the ordering clinic and the ordered quantity.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">INV-180 and the receiving note</th><td role="cell">Shows the four cartons billed against the three the clinic received. Save the reason for the difference with the original invoice line.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Credit memo CM-08</th><td role="cell">Keep Credit pending until accounts payable confirms where the memo posted. Record the posting against the row.</td></tr>
+  </tbody>
+</table>

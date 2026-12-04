@@ -29,9 +29,14 @@ To make the handoff repeatable, [document the renewal rules and one exception](/
 
 ## Separate old files from changes that need review
 
-On the Worked example tab, check the equipment schedule for Example Fabrication, policy POL-220. It covers the prior term. Mark the row Needs update and have the renewal desk ask the client for a current schedule. Compare the dates on the file with the renewal term.
-
-The location list has the current term and contains a revised address. Leave that row in Review for the account manager to confirm the address with the client. Both items stay open for their assigned owners. Sending a reminder for the schedule leaves the address decision open until the account manager can confirm it.
+<table class="workflow-reference" role="table">
+  <caption>Two open items for policy POL-220</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Item</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Prior-term equipment schedule</th><td role="cell">Needs update. The renewal desk compares dates and asks Example Fabrication for a schedule covering the renewal term.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Current location list with a revised address</th><td role="cell">Review. The account manager confirms the address with the client. Keep it open until they get an answer.</td></tr>
+  </tbody>
+</table>
 
 ## Put the confirmations in the packet
 

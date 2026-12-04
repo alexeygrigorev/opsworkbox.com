@@ -24,9 +24,14 @@ Enter order and payout comparisons in the Worksheet tab using the sample rows in
 
 ## Compare the two orders in BATCH-57
 
-ORD-208 has a POS net amount of $26.30 and a recorded $5 refund. The expected payout is $18.75 and the marketplace shows $13.75. Under Status, the worksheet says Refund mismatch. Check the statement for a second entry for the refund, or another adjustment that explains the $5 difference.
-
-ORD-209 has an expected and actual payout of $15.10 in the same batch. Record the settlement on that row and leave the other order's review open. If someone disputes ORD-208, keep the dispute reference with the order and record the eventual credit on the payout where it appears.
+<table class="workflow-reference" role="table">
+  <caption>Two orders in BATCH-57</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Order</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">ORD-208 · $18.75 expected, $13.75 paid</th><td role="cell">Refund mismatch. The POS net was $26.30 and a $5 refund is recorded. Look for a second refund or another adjustment. Keep any dispute and later credit with the order.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">ORD-209 · $15.10 expected and paid</th><td role="cell">Record the matching settlement. Leave ORD-208 open until the separate difference is explained.</td></tr>
+  </tbody>
+</table>
 
 To agree when a difference is cleared, [write down the payout handoff](/guides/document-a-workflow-before-automating/) with a late refund and a credit that has actually posted.
 

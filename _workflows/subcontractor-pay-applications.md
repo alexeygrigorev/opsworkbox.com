@@ -28,9 +28,14 @@ Use the Worksheet tab for the line checks shown in Worked example. If you need a
 
 ## Example
 
-Open PAY-07 in the Worked example tab. Additional conduit under CO-16 shows a claimed amount of $3,100 and a blank Approval reference. Use Hold and ask the project manager to obtain the approval or confirm that billing should leave the change out of this application. Keep CO-16 on your open list if it still needs follow-up after the current app goes out.
-
-The base labor line shows $2,500 with the original schedule listed as the Approval reference. Keep it in Review for billing to compare the amount with completed work. Leave the project manager's progress confirmation with the line.
+<table class="workflow-reference" role="table">
+  <caption>Two lines in PAY-07</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Billing line</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Additional conduit · CO-16 · $3,100</th><td role="cell">Hold. The project manager gets the approval reference or confirms that billing should leave the change out of this application. Keep the change open if it still needs follow-up.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Base labor · $2,500</th><td role="cell">Review. Billing compares the amount with completed work and saves the project manager's confirmation with the original schedule.</td></tr>
+  </tbody>
+</table>
 
 Give the reviewer both decisions when you hand over the draft. They can check the base labor against the accepted prior amount without treating the unapproved conduit as part of this period's billing.
 

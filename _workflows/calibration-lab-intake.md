@@ -17,9 +17,14 @@ A due date and the words "calibration required" can look complete from the front
 
 Create a row for each instrument in the Worksheet tab. Take the PO reference from the order and copy the serial from the label. Put what the customer asked for in Requested scope, then record whether the scope has been confirmed. Enter the next decision and its owner on the same row. This gives the scheduler somewhere to look before reserving bench time.
 
-The first sample row is CAL-16. PO-721 covers digital pressure gauge DEMO-162, but the requested pressure range is missing. Keep the item on hold while the intake lead asks the customer for the required range. The intake lead saves their reply with the PO. Once the authorized reviewer confirms the requested work, the scheduler can use the updated row.
-
-The second row is CAL-17, a digital multimeter with serial DEMO-163 on PO-722. Its requested work is DC voltage and Scope confirmed is Yes. The lab scheduler can assign that approved work from the Bench queue. The earlier gauge hold doesn't need another decision before this separate intake can move.
+<table class="workflow-reference" role="table">
+  <caption>What can reach the lab bench</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Intake record</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">CAL-16 · Gauge DEMO-162</th><td role="cell">Hold. PO-721 omits the pressure range. Intake gets the customer's reply and saves it with the PO for the authorized reviewer.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">CAL-17 · Meter DEMO-163</th><td role="cell">Bench queue. PO-722 confirms DC voltage. The lab scheduler can assign the approved work.</td></tr>
+  </tbody>
+</table>
 
 ## Decide what reaches the bench
 

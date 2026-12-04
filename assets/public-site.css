@@ -839,6 +839,27 @@ button:disabled { cursor: wait; opacity: .7; }
   .workflow-tool,
   .notify { display: none; }
 }
+/* Two-column references keep the worked case visible beside its next action. */
+.prose .workflow-reference {
+  display: table;
+  table-layout: fixed;
+}
+
+.workflow-reference thead th:first-child {
+  width: 36%;
+}
+
+.workflow-reference :is(th, td) {
+  font-family: var(--site-font);
+}
+
+@media (max-width: 480px) {
+  .workflow-reference :is(th, td) {
+    padding-inline: var(--site-space-2);
+    font-size: var(--site-text-sm);
+  }
+}
+
 /* The same comparison cells remain in reading order on narrow screens. */
 .prose .comparison-table {
   display: table;

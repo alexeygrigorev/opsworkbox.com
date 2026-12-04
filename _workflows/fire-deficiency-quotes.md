@@ -25,9 +25,14 @@ Use the Worksheet tab to record findings as shown in the Worked example tab. Cop
 
 ## Put each finding with the right person
 
-Start with the damaged exit light in the Worked example tab. The inspector recorded it on page 4, item 12, of INSP-08 at Example Warehouse. The quote status is Needs scope because the inspector needs to confirm the quantity on site. Send the service coordinator the page and item reference, the original wording and the question about count. Keep the clarification with the finding so the estimator can see where it came from.
-
-Page 5, item 18, records a missing inspection tag. The row can go to Estimating with the instruction to confirm the work against the report. The service coordinator can assign the estimate. A qualified employee reviews the repair scope and price before the office sends a quote.
+<table class="workflow-reference" role="table">
+  <caption>Who gets each INSP-08 finding</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Finding at Example Warehouse</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Page 4, item 12 · Damaged exit light</th><td role="cell">Needs scope. Give the service coordinator the original finding and report reference. Ask the inspector to confirm the number of lights.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Page 5, item 18 · Missing inspection tag</th><td role="cell">Estimating. The service coordinator assigns the quote. A qualified employee reviews the repair scope and price before the quote goes out.</td></tr>
+  </tbody>
+</table>
 
 Keep the rows separate so you can assign one estimate while the inspector finds the count for the other. If both findings go into a single proposal later, keep the report reference on each priced line. That lets someone check which findings were quoted and which still need follow-up.
 

@@ -32,6 +32,14 @@ Agree on a change you can test at the handoff. For the shop it might be checking
 
 ## Exercise
 
-Mark the handoff on your map. Write down what starts the job and how you know it's done. For the shop example, start when the email arrives and stop when the estimator can price the request. Ask the person who owns the queue to mark where three recent requests spent their time. Keep those notes for the next run.
+<table class="workflow-reference" role="table">
+  <caption>Three requests to trace with the queue owner</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Request</th><th scope="col" role="columnheader">What to mark on the map</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Bracket with a revision mismatch</th><td role="cell">Record when the email arrived and when intake got the buyer's answer about the drawing.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Plate waiting for anodizing</th><td role="cell">Record when intake cleared the drawing and when purchasing received the outside price.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Complete request</th><td role="cell">Record when the estimator could price it. Compare that handoff with the two held requests on the next run.</td></tr>
+  </tbody>
+</table>
 
 The Map stage in the [AI-Native Business Operating System course](https://maven.com/alexey-grigorev/ai-native-business-operating-system) uses a similar exercise. Once you've picked the handoff, [write down the current rules and the exceptions](/guides/document-a-workflow-before-automating/).

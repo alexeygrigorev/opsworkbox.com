@@ -26,9 +26,14 @@ In the Worksheet tab, enter a row for each stop and its delivery file as shown i
 
 ## Review the Bristol stop while dispatch follows up on Bath
 
-Start with Bristol on the Worked example tab for Example Freight load L-4817. The Bristol row has proof POD-4817-01 and a status of Review. Billing checks the date and signature against the Bristol delivery before accepting that document. Note what the reviewer checked so dispatch can see that the file is for Bristol.
-
-Bath has no proof reference. Its status is Hold while dispatch asks the carrier for a signed receipt. Include L-4817, Bath and the delivery date in the request so the carrier can find the right stop. Keep the existing Follow-up date or replace it when dispatch agrees a new response date.
+<table class="workflow-reference" role="table">
+  <caption>Who checks each stop on load L-4817</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Stop</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Bristol · POD-4817-01</th><td role="cell">Review. Billing checks the date and signature against the Bristol delivery and records what they checked.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Bath · No proof on file</th><td role="cell">Hold. Dispatch asks the carrier for a signed receipt. Include the load number, stop and delivery date, and keep the agreed follow-up date.</td></tr>
+  </tbody>
+</table>
 
 If the carrier sends a combined file, open it and find the signed record for each stop. Link the same file on both rows if it covers both stops and note the relevant page on each. If Bath is still missing, leave the Bristol proof in its place and ask for the remaining record.
 

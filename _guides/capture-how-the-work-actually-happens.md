@@ -24,9 +24,14 @@ Start with the item and site in the buyer's record. Ask the reviewer to show you
 
 If those labels can refer to the same site, write down where the reviewer checks that before deciding. A screen recording shows where the fields are. The notes explain what the reader is meant to do with them.
 
-Then ask for a job that got held. In the worksheet, CERT-16 is for Plant B even though the accepted record lists Plant A. The reviewer keeps the original file attached and requests the right certificate.
-
-The specification from Plant A can still go to the person who checks its revision. Write those as two outcomes. A single status for the supplier would hide the fact that one request is open and another can move.
+<table class="workflow-reference" role="table">
+  <caption>What to capture when a supplier file arrives</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">File in the exercise</th><th scope="col" role="columnheader">What the interview notes should record</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">CERT-16 · Certificate for Plant B</th><td role="cell">The approved record names Plant A. Keep the original file attached and write down who requests the replacement.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Specification from Plant A</th><td role="cell">Record where the reviewer checks the revision. The open certificate request stays on its own row.</td></tr>
+  </tbody>
+</table>
 
 Capture just enough context to replay the decision. Put a link or example identifier beside each step. If you record the screen, use an approved sample or remove customer details before sharing it with new staff. Note who owns the current version and where the team can report a case the instructions don't cover.
 

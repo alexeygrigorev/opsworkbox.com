@@ -14,11 +14,16 @@ Take the last job somebody had to ask you about. Write down what started it, wha
 
 Say a boat dealer has an approval in the manufacturer's portal and a credit memo in accounting. The person checking the claim has to know which records belong together and whom to ask if the amounts differ.
 
-- Start when you get the manufacturer's decision or see the first posted credit. Check whether the other record is present.
-- Copy the repair order number and claim ID from the dealer register.
-- Compare the approved amount with the ledger entry linked to that claim.
-- Send a missing or partial credit to accounting with the two source records.
-- Close the row when accounting records the match or explains and accepts the difference.
+<table class="workflow-reference" role="table">
+  <caption>What to write down for a marine warranty claim</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Part of the procedure</th><th scope="col" role="columnheader">Record or decision</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Start</th><td role="cell">The manufacturer's decision or the first posted credit arrives. Note whether the other record is present.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Match</th><td role="cell">Use the repair order number and claim ID to match the approved amount with the ledger entry.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Exception</th><td role="cell">Send missing or partial credits to accounting with the decision and the credit memo.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Finish</th><td role="cell">Close the row once accounting records the match or explains and accepts the difference.</td></tr>
+  </tbody>
+</table>
 
 Write the name of the person who owns the register on the same page. Give them a way to see when a row was closed and by whom. They can then work out which rule went wrong if the difference shows up again. [Marine warranty reconciliation worksheet](/workflows/marine-warranty/)
 

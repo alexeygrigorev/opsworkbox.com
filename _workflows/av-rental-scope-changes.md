@@ -17,9 +17,14 @@ Moving a crew call can also move the truck, or leave equipment away from the war
 
 In the Worksheet tab, enter a row for each change request. Use Current order for the approved order reference. Record what you still need to decide in Next action.
 
-Start with CH-02 in the Worked example tab. The client asks for another wireless microphone on order ORDER-7 for job AV-183. It's available, but the coordinator still needs to confirm who can cover sound check. Keep CH-02 on Hold while the production coordinator checks the shift. Give the crew lead the call time and location so they can tell if the change fits their existing plan.
-
-For CH-03, both equipment and crew are available for the earlier rehearsal. The project manager can ask the client to confirm the new time. Keep the row in Awaiting approval until the client responds. Tell the project manager about the proposed time, revised access arrangements and who to contact if the change goes ahead.
+<table class="workflow-reference" role="table">
+  <caption>Two changes on order ORDER-7</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Request</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">CH-02 · Extra wireless microphone</th><td role="cell">Hold. The kit is available. The production coordinator checks sound-check coverage with the crew lead using the call time and location.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">CH-03 · Earlier rehearsal</th><td role="cell">Awaiting approval. The project manager asks the client to confirm the new time and passes on any changes to venue access.</td></tr>
+  </tbody>
+</table>
 
 You can confirm CH-03 after client approval while CH-02 waits on sound check coverage. An earlier rehearsal can change whether there's time to check the extra microphone. Compare the requests before you issue a revised order.
 

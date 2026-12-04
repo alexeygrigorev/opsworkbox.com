@@ -17,9 +17,16 @@ Start with one row per person and session. If the same badge was scanned twice, 
 
 Use the Worksheet tab for the rows that need a decision, following the sample rows in Worked example. Record the Attendee ID and Session ID from your roster, the original Attendance record and the Minutes recorded. In Duplicate check, note why the reviewer needs to compare records. Keep any raw scans or join and leave times with the attendance export for that event.
 
-For attendee ATT-506 in SES-12, record LOG-17 shows 42 minutes and the duplicate check says Possible duplicate. Keep the row in Review. Have the credit reviewer compare the two join records and determine whether any time overlaps before adding minutes. If a record is incomplete, keep both entries and record the piece of evidence the reviewer needs.
+<table class="workflow-reference" role="table">
+  <caption>Two attendance records for SES-12</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Attendance record</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">ATT-506 · LOG-17 · 42 minutes</th><td role="cell">Review. The credit reviewer compares the possible duplicate join records and checks for overlap before adding minutes.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">ATT-507 · LOG-18 · 55 minutes</th><td role="cell">Check eligibility. The duplicate check is clear. The credit reviewer compares the minutes against the session requirement.</td></tr>
+  </tbody>
+</table>
 
-ATT-507 has 55 minutes in LOG-18 and the duplicate check is Clear. Use Check eligibility and have the reviewer compare the minutes with the requirement for SES-12. Neither workbook row specifies an eligibility threshold. Keep the rule with the event records so you can explain the decision later.
+Neither row specifies an eligibility threshold. Keep the approved session rule with the event records.
 
 If you need to keep the event details and rules with the records, add a tab to your own copy. Record the approved amount and reviewer next to any corrected line, together with the reason for the change. Use that record if an attendee asks about their certificate later.
 

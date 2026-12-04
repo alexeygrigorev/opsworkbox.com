@@ -34,7 +34,15 @@ Some parts have both issues. The worksheet has one Owner and one Next action per
 
 In the [RFQ check](#cnc-rfq-check), try the bracket and the plate from the Worked example tab. Intake gets the bracket follow-up and purchasing gets the plate follow-up. To use it on your own part, enter the two revisions and choose the outside price status. If purchasing hasn't confirmed whether outside work is needed, leave that status unconfirmed.
 
-Send the original RFQ, the agreed drawing and any supplier quote when the row is ready. Keep the buyer's response due date and any material requirements in that packet. If the buyer approved a different drawing, include the reply so estimating can use the same basis as intake.
+<table class="workflow-reference" role="table">
+  <caption>What goes to estimating</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Item</th><th scope="col" role="columnheader">What to include</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Original RFQ</th><td role="cell">The request, quantities, buyer's response due date, and material requirements.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Agreed drawing</th><td role="cell">The drawing the shop will price, plus the buyer's reply if they approved a different revision.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Outside-work quote</th><td role="cell">The supplier quote when the part needs outside work. Use the quote for the agreed drawing and quantity.</td></tr>
+  </tbody>
+</table>
 
 At BTM Industries, customer service used to forward the same PDF to two colleagues. Each filled out a printed estimating template before they met to agree on labor hours and routing. A shared intake record gives the next estimator a place to find the drawing decision and supplier reply before pricing. [Paperless Parts' BTM Industries case study](https://www.paperlessparts.com/case-studies/btm-industries-improves-quoting-speed-and-consistency-with-paperless-parts/)
 

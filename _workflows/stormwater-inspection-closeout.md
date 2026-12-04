@@ -15,9 +15,14 @@ Open a corrective action row for each finding in the signed stormwater inspectio
 
 The Worksheet tab records the Finding ID, Location, Issue and Evidence reference. Copy the finding and location from the report. Attach the photograph or work record on the row and note what the reviewer still needs to see under Next action. Use the same location name as the map or report.
 
-In the Worked example tab, PHOTO-183 belongs to SW-031 at the north outlet, where a barrier was damaged. The evidence is incomplete because the image needs to show the repaired section. Ask the site lead for a photograph of that section and keep the original reference while you wait.
-
-At the west inlet, SW-032 lists debris and has a different photo, PHOTO-184. The row is Ready for review so the inspector can verify the cleanup. Keep the status visible until the inspector records a decision. A new picture on the west inlet row leaves the north outlet request open.
+<table class="workflow-reference" role="table">
+  <caption>Two findings and their photo evidence</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Finding</th><th scope="col" role="columnheader">Status and next action</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">SW-031 · North outlet</th><td role="cell">PHOTO-183 lacks the repaired section of the barrier. Ask the site lead for a photo of that section and keep the first photo reference.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">SW-032 · West inlet</th><td role="cell">Ready for review. The inspector verifies the debris cleanup against PHOTO-184 and records the decision. SW-031 stays open.</td></tr>
+  </tbody>
+</table>
 
 If your team needs to record additional details, add the relevant fields to its own log.
 
