@@ -964,3 +964,163 @@ body[data-funnel-page="home"] {
 @media print {
   .site-nav { display: none; }
 }
+
+/* Article illustrations and actual browser tool examples. */
+.article-visuals {
+  margin-block: 0 var(--site-space-6);
+}
+
+.article-art {
+  max-width: 32rem;
+  margin: 0;
+}
+
+.article-art img,
+.tool-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.article-visuals--tool {
+  display: grid;
+  align-items: start;
+  gap: var(--site-space-5);
+}
+
+.tool-preview {
+  display: grid;
+  justify-items: start;
+  gap: var(--site-space-2);
+  width: fit-content;
+  max-width: 24rem;
+  font-size: var(--site-text-sm);
+  font-weight: var(--site-weight-semibold);
+}
+
+.tool-preview img {
+  border: 1px solid var(--site-border-default);
+  border-radius: var(--site-radius-md);
+}
+
+.workflow-tool h2 {
+  scroll-margin-block-start: var(--site-space-5);
+}
+
+@media (min-width: 640px) {
+  .article-visuals--tool {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+/* Browse by business, then go directly to the guide or the tool. */
+.niche-heading {
+  padding-block-end: var(--site-space-6);
+}
+
+.niche-map {
+  margin-block-end: var(--site-space-7);
+}
+
+.niche-map h2 {
+  margin: 0 0 var(--site-space-2);
+  color: var(--site-text-heading);
+  font-size: var(--site-text-lg);
+}
+
+.niche-map ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--site-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.niche-map a {
+  display: flex;
+  align-items: center;
+  min-height: var(--site-size-touch);
+  font-weight: var(--site-weight-semibold);
+  line-height: 1.25;
+}
+
+.niche-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(26%, 13rem);
+  gap: var(--site-space-4);
+  padding-block: var(--site-space-6);
+  border-block-start: 1px solid var(--site-border-default);
+  scroll-margin-block-start: var(--site-space-4);
+}
+
+.niche-entry h2 {
+  margin: 0 0 var(--site-space-2);
+  color: var(--site-text-heading);
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.niche-entry p {
+  max-width: 62ch;
+  margin: 0 0 var(--site-space-2);
+  color: var(--site-text-muted);
+}
+
+.niche-guide {
+  font-size: var(--site-text-lg);
+  font-weight: var(--site-weight-semibold);
+}
+
+.niche-related {
+  display: grid;
+  gap: var(--site-space-2);
+  margin: var(--site-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--site-text-sm);
+}
+
+.niche-art {
+  width: 100%;
+  height: auto;
+  align-self: start;
+  justify-self: end;
+}
+
+.niche-entry--tool {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .niche-map ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .niche-entry--tool {
+    grid-template-columns: minmax(0, 1fr) min(34%, 19rem);
+  }
+}
+
+@media (max-width: 639px) {
+  .niche-heading {
+    padding-block: var(--site-space-7) var(--site-space-5);
+  }
+
+  .niche-heading h1 {
+    font-size: clamp(1.9rem, 8vw, 2.1rem);
+  }
+
+  .niche-heading .dek {
+    margin-block-start: var(--site-space-3);
+  }
+
+  .niche-map {
+    margin-block-end: var(--site-space-5);
+  }
+
+  .niche-map a {
+    padding-block: var(--site-space-1);
+  }
+}

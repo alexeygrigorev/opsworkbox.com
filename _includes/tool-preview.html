@@ -1,0 +1,5 @@
+{%- assign preview = include.tool -%}
+<a class="tool-preview" href="{{ include.href | relative_url }}#{{ preview.anchor }}">
+  <img src="{{ '/assets/tool-previews/' | append: include.slug | append: '.webp' | relative_url }}" width="{{ preview.width }}" height="{{ preview.height }}" loading="lazy" decoding="async" alt="{{ preview.alt | escape }}">
+  <span>Try the {{ preview.title | downcase | escape }} <span aria-hidden="true">→</span></span>
+</a>

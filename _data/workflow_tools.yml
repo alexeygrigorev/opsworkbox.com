@@ -1,0 +1,18 @@
+cnc-rfq:
+  title: Drawing revision and outside price check
+  anchor: cnc-rfq-check
+  width: 736
+  height: 605
+  alt: "Sample RFQ with revision C requested and revision B attached. The tool asks the buyer to confirm which drawing to quote."
+marine-warranty:
+  title: Warranty credit check
+  anchor: marine-credit-check
+  width: 736
+  height: 800
+  alt: "Sample $480 claim and $300 posted credit. The tool shows a $180 difference and asks for the approval amount."
+food-supplier-documents:
+  title: Supplier document check
+  anchor: food-document-check
+  width: 736
+  height: 572
+  alt: "Sample certificate for Plant B when Plant A is required. The tool keeps the request open for QA."

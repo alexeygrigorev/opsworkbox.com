@@ -1,0 +1,13 @@
+{%- assign art_slug = page.url | split: '/' | last -%}
+{%- assign art = site.data.article_art[art_slug] -%}
+{%- assign tool = site.data.workflow_tools[page.worksheet_tool] -%}
+{%- if art %}
+<div class="article-visuals{% if tool %} article-visuals--tool{% endif %}">
+  <figure class="article-art">
+    <img src="{{ '/assets/illustrations/' | append: art_slug | append: '.webp' | relative_url }}" width="{{ art.width }}" height="{{ art.height }}" decoding="async" alt="{{ art.alt | escape }}">
+  </figure>
+  {%- if tool %}
+  {% include tool-preview.html tool=tool slug=page.worksheet_tool href=page.url %}
+  {%- endif %}
+</div>
+{%- endif %}

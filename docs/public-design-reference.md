@@ -15,3 +15,7 @@ The archive contains one page. The collection, article, course, and policy layou
 ## Release check
 
 Build the site and open the homepage, each index, the articles, the course and cohort pages, and the policies at 360, 768, and 1280 pixels. Repeat with the browser's preferred color scheme set to dark. Verify the white canvas, shared masthead geometry, slate-blue links and primary actions, visible navigation, responsive diagrams, and lack of horizontal scrolling. Inspect the live `/workflows/` route through its homepage link before closing a sitewide design change.
+
+## Workflow directory
+
+The homepage's first action opens Operations by industry. The directory starts with 15 links named for the reader's business. Each link jumps to its own niche, with the matching workflow guide and directly relevant articles. Preserve this distinction when adding a niche. Put its directory name and article links in `_data/workflow_map.yml`, with the same `niche` value used by its guide and course attribution.

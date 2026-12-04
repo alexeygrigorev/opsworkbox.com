@@ -6,6 +6,7 @@ layout: default
   {%- if site.data.article_actions[page.url] %}
   <a class="article-action-jump" href="#next-step">See the related course <span aria-hidden="true">↓</span></a>
   {%- endif %}
+  {% include article-art.html %}
   <div class="prose">
     {{ content }}
   </div>

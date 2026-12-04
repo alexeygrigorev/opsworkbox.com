@@ -7,6 +7,7 @@ layout: default
   {%- if page.worksheet_file %}
   <p class="article-foot worksheet-download"><a href="{{ page.worksheet_file | relative_url }}" download data-funnel-event="worksheet_download_click" class="button button--primary button--lg">{{ action.worksheet | default: 'Download the Excel worksheet' | escape }}</a></p>
   {%- endif %}
+  {% include article-art.html %}
   <div class="prose">
     {{ content }}
   </div>

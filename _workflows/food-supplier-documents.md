@@ -10,8 +10,6 @@ worksheet_tool: food-supplier-documents
 
 A supplier sends a site certificate for Plant B. Your oat flour comes from Plant A. Keep the received certificate with the request and ask the supplier for the one that covers Plant A. A separate specification from Plant A can move to QA review while you wait.
 
-<figure><img src="/assets/workflows/food-supplier-documents-still-life.webp" width="1120" height="747" loading="lazy" decoding="async" alt="A sealed carton beside two supplier documents on a receiving desk."><figcaption>Illustration.</figcaption></figure>
-
 ## Give each request its own row
 
 Use the blank Worksheet tab to record one document you need for an ingredient from a particular site. Write the ingredient as it appears in your records, then take the approved plant from the supplier record. A supplier that makes the same ingredient at two plants can have separate rows for the same kind of document.

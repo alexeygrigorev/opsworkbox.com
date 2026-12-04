@@ -1,0 +1,43 @@
+- niche: av-rental-scope-changes
+  name: AV rental companies
+- niche: marine-warranty
+  name: Boat dealers
+  related:
+    - /guides/document-a-workflow-before-automating/
+- niche: calibration-lab-intake
+  name: Calibration labs
+  related:
+    - /compare/opsworkbox-vs-scribe/
+- niche: cnc-rfq
+  name: CNC machine shops
+  related:
+    - /guides/choose-first-workflow-systemology/
+- niche: commercial-insurance-renewals
+  name: Commercial insurance brokers
+- niche: subcontractor-pay-applications
+  name: Construction subcontractors
+- niche: continuing-education-credits
+  name: Continuing education providers
+- niche: dental-procurement
+  name: Dental groups
+  related:
+    - /compare/opsworkbox-vs-process-street/
+    - /compare/opsworkbox-vs-trainual/
+- niche: fire-deficiency-quotes
+  name: Fire protection contractors
+- niche: food-supplier-documents
+  name: Food manufacturers
+  related:
+    - /guides/capture-how-the-work-actually-happens/
+- niche: freight-proof-of-delivery
+  name: Freight carriers
+- niche: grant-reimbursement-evidence
+  name: Grant administrators
+  related:
+    - /compare/opsworkbox-vs-sweetprocess/
+- niche: msp-license-reconciliation
+  name: Managed IT service providers
+- niche: restaurant-delivery-reconciliation
+  name: Restaurants
+- niche: stormwater-inspection-closeout
+  name: Stormwater consultants

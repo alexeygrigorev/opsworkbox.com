@@ -1,29 +1,54 @@
 ---
 layout: default
 collection_index: workflows
-title: Workflow guides
-description: Each guide comes with an Excel worksheet for one recurring job.
+title: Operations by industry
+description: Find your business and get a workflow guide, Excel worksheet and, where available, a browser tool.
 section: workflows
 funnel_page: workflows
 ---
-<header class="page-head">
-  <h1>Workflow guides</h1>
-  <p class="dek">Each guide comes with an Excel worksheet for one recurring job.</p>
+<header class="page-head niche-heading">
+  <h1>Operations by industry</h1>
+  <p class="dek">Choose your business to find a workflow guide and Excel worksheet.</p>
 </header>
+
 {%- if site.workflows.size > 0 %}
-{%- assign grouped = site.workflows | group_by: "group" | sort: "name" %}
-{%- for group in grouped %}
-<section class="doc-group" aria-labelledby="group-{{ forloop.index }}">
-  {%- if group.name != "" %}
-  <h2 id="group-{{ forloop.index }}">{{ group.name }}</h2>
-  {%- else %}
-  <h2 id="group-{{ forloop.index }}" class="visually-hidden">All workflows</h2>
+<nav class="niche-map" aria-labelledby="niche-map-heading">
+  <h2 id="niche-map-heading">Jump to your business</h2>
+  <ul>
+    {%- for entry in site.data.workflow_map %}
+    {%- assign guide = site.workflows | where: "niche", entry.niche | first -%}
+    {%- if guide %}
+    <li><a href="#{{ entry.niche }}">{{ entry.name | escape }}</a></li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</nav>
+{%- assign editorial = site.guides | concat: site.compare -%}
+{%- for entry in site.data.workflow_map %}
+  {%- assign guide = site.workflows | where: "niche", entry.niche | first -%}
+  {%- if guide -%}
+  {%- assign art = site.data.article_art[entry.niche] -%}
+  {%- assign tool = site.data.workflow_tools[guide.worksheet_tool] -%}
+  <section class="niche-entry{% if tool %} niche-entry--tool{% endif %}" id="{{ entry.niche }}" aria-labelledby="{{ entry.niche }}-heading" tabindex="-1">
+    <div>
+      <h2 id="{{ entry.niche }}-heading">{{ entry.name | escape }}</h2>
+      <p class="niche-guide"><a href="{{ guide.url | relative_url }}">{{ guide.title | escape }}</a></p>
+      <p>{{ guide.description | escape }}</p>
+      {%- if entry.related %}
+      <ul class="niche-related">
+        {%- for path in entry.related %}
+        {%- assign article = editorial | where: "url", path | first -%}
+        {%- if article %}<li><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></li>{%- endif %}
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+    {%- if tool %}
+    {% include tool-preview.html tool=tool slug=guide.worksheet_tool href=guide.url %}
+    {%- elsif art %}
+    <img class="niche-art" src="{{ '/assets/illustrations/' | append: entry.niche | append: '.webp' | relative_url }}" width="{{ art.width }}" height="{{ art.height }}" loading="lazy" decoding="async" alt="">
+    {%- endif %}
+  </section>
   {%- endif %}
-  {% include doc-list.html docs=group.items %}
-</section>
 {%- endfor %}
-{%- else %}
-<div class="callout callout--info prelaunch">
-  <p>We're still reviewing the first guides, they'll show up here soon.</p>
-</div>
 {%- endif %}
