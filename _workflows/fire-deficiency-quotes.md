@@ -31,7 +31,7 @@ Page 5, item 18, records a missing inspection tag. The row can go to Estimating 
 
 Keep the rows separate so you can assign one estimate while the inspector finds the count for the other. If both findings go into a single proposal later, keep the report reference on each priced line. That lets someone check which findings were quoted and which still need follow-up.
 
-[Map the handoff from inspection to estimator](/guides/choose-first-workflow-systemology/) with one past quote. Check where the work waited before deciding which step to fix.
+[Map the handoff from inspection to estimator](/guides/choose-first-workflow-systemology/) with one past quote. Use the [SYSTEMology checklist](/systemology/#interview-checklist) to ask where the work waited and who could release it.
 
 ## Pass the approved version back to the office
 

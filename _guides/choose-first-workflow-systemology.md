@@ -10,7 +10,7 @@ category: guides
 
 Pick a service you already sell and follow one customer's order from the first request to delivery and payment. Put the steps on one sheet. Look for a handoff where people repeatedly wait for the same answer and where someone on the team could own a fix.
 
-David Jenyns calls the broader map a Critical Client Flow in [SYSTEMology](https://www.systemology.com/book/). His [explanation of the flow](https://www.systemology.com/critical-client-flow/) starts with the work involved in attracting, converting and serving customers. For a first automation, use that map to choose one piece of work small enough to test on a recent order.
+David Jenyns calls the broader map a Critical Client Flow in [SYSTEMology](/systemology/). His [explanation of the flow](https://www.systemology.com/critical-client-flow/) starts with the work involved in attracting, converting and serving customers. For a first automation, use that map to choose one piece of work small enough to test on a recent order.
 
 ## Follow an order through a CNC shop
 

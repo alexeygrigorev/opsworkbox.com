@@ -16,7 +16,7 @@ Before the call, write down who will use the instructions and what finished work
 
 Try this with a supplier quality lead. Ask them to pull up an actual specification that arrived from a supplier. The PDF might list the right ingredient and the wrong manufacturing site. Ask where they checked the site, what they did with the file and what stayed open while they waited for a replacement. Put those details beside the instruction to check the file. [Supplier document worksheet](/workflows/food-supplier-documents/)
 
-David Jenyns's [SYSTEMology approach to extracting a process](https://www.davidjenyns.com/systemology-book-summary/) includes recording someone doing the work. The [Critical Decision Method described by AHRQ](https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/critical-decision-method) has a useful interview technique here. Reconstruct an actual incident, then ask what the person saw and why they made a particular decision.
+David Jenyns's [SYSTEMology approach to extracting a process](/systemology/#interview-checklist) includes recording someone doing the work. The [Critical Decision Method described by AHRQ](https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/critical-decision-method) has a useful interview technique here. Reconstruct an actual incident, then ask what the person saw and why they made a particular decision.
 
 ## Follow the files the person actually uses
 

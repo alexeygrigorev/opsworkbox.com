@@ -38,4 +38,4 @@ Send the original RFQ, the agreed drawing and any supplier quote when the row is
 
 At BTM Industries, customer service used to forward the same PDF to two colleagues. Each filled out a printed estimating template before they met to agree on labor hours and routing. A shared intake record gives the next estimator a place to find the drawing decision and supplier reply before pricing. [Paperless Parts' BTM Industries case study](https://www.paperlessparts.com/case-studies/btm-industries-improves-quoting-speed-and-consistency-with-paperless-parts/)
 
-[Map one recent RFQ through the shop](/guides/choose-first-workflow-systemology/) to see whether intake is where requests lose time.
+[Map one recent RFQ through the shop](/guides/choose-first-workflow-systemology/) to see whether intake is where requests lose time. The [SYSTEMology overview](/systemology/) explains how to pick that handoff.
