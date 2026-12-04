@@ -1,15 +1,14 @@
 ---
 layout: default
 collection_index: workflows
-sitemap: false  # remove when the first page in this collection ships
 title: Workflow guides
-description: Each guide is one recurring job, freight proof of delivery for example, with a worksheet at the end for your own team.
+description: Each guide comes with an Excel worksheet for one recurring job.
 section: workflows
 funnel_page: workflows
 ---
 <header class="page-head">
   <h1>Workflow guides</h1>
-  <p class="dek">Each guide is one recurring job, freight proof of delivery for example, with a worksheet at the end for your own team.</p>
+  <p class="dek">Each guide comes with an Excel worksheet for one recurring job.</p>
 </header>
 {%- if site.workflows.size > 0 %}
 {%- assign grouped = site.workflows | group_by: "group" | sort: "name" %}

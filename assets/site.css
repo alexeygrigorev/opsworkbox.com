@@ -202,6 +202,49 @@
   line-height: 1.65;
 }
 
+.prose img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.workflow-tool input,
+.workflow-tool select,
+.workflow-tool button {
+  min-block-size: var(--dk-size-touch);
+}
+
+.workflow-tool input,
+.workflow-tool select {
+  inline-size: 100%;
+}
+
+.workflow-tool .dk-callout {
+  margin-block-start: var(--dk-gap-block);
+}
+
+.workflow-tool .dk-callout h3 {
+  margin-block: 0;
+}
+
+.workflow-tool__fields {
+  display: grid;
+  gap: var(--dk-gap-block);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.workflow-tool fieldset {
+  min-inline-size: 0;
+  border: 1px solid var(--dk-border-default);
+  border-radius: var(--dk-radius-md);
+  padding: var(--dk-pad-panel);
+}
+
+.workflow-tool dd {
+  margin-inline-start: 0;
+  margin-block-end: var(--dk-space-2);
+  font-family: var(--dk-font-mono);
+}
+
 .prose h2,
 .worksheet h2,
 .next-step h2,
@@ -273,6 +316,10 @@
 }
 
 /* Worksheet */
+
+.worksheet-download {
+  margin-block-end: var(--dk-gap-block);
+}
 
 .worksheet__hint {
   margin: 0 0 var(--dk-space-3);

@@ -137,7 +137,7 @@ Technical:
 Content:
 
 - One workflow guide per niche, written for the person who runs that job,
-  each ending with a worksheet and one link to the course preview.
+  each with an ungated worksheet and one link to the course preview.
 - Guides on documenting work (why to write it down, choosing the first
   workflow, capturing how work actually happens) link to the relevant
   workflow guides and to each other.
@@ -169,3 +169,17 @@ Record the response. HTTP 200 confirms receipt. HTTP 202 confirms receipt
 with key verification pending. Check actual index coverage separately.
 Google Search Console uses its own sitemap and URL Inspection reports.
 [Official IndexNow documentation](https://www.indexnow.org/documentation)
+
+### Browser tool measurement
+
+The first wave adds checks for CNC quote intake, marine warranty credits and food supplier documents.
+The article and Excel file work without JavaScript. After an edit, the first completed manual
+check on each guide page view can emit `workflow_tool_completed` through the same anonymous collector.
+Sample runs, missing required values and repeats on the same page view do not add a count.
+The event includes the existing page and channel attribution and the workflow slug.
+Tool inputs and results stay in the browser.
+
+The sandbox collector and report in `DataTalksClub/aws-infra` must recognize
+`workflow_tool_completed` before deploying the client. The daily email adds counts by niche and
+acquisition channel when there are tool events. Use the existing test campaign convention to
+check the collection path without including those events in the daily report.

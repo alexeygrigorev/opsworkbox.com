@@ -20,6 +20,7 @@
   var COLLECTOR_ACTIONS = {
     workflow_guide_view: 'guide_view',
     worksheet_download_click: 'worksheet_download_click',
+    workflow_tool_completed: 'workflow_tool_completed',
     course_preview_click: 'course_preview_click',
     course_preview_view: 'course_preview_view',
     maven_cohort_click: 'maven_cohort_click'
@@ -157,6 +158,12 @@
   var courseNiche = '';
 
   if (funnelPage === 'workflow' && pageNiche) track('workflow_guide_view', pageNiche);
+
+  if (funnelPage === 'workflow' && SLUG.test(pageNiche)) {
+    document.addEventListener('opsworkbox:tool-completed', function () {
+      track('workflow_tool_completed', pageNiche);
+    }, { once: true });
+  }
 
   // The selector includes published guides and can add one known campaign job.
   if (funnelPage === 'course') {

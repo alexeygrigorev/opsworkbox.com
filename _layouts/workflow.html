@@ -3,11 +3,18 @@ layout: default
 ---
 <article class="article">
   {% include article-head.html %}
+  {%- if page.worksheet_file %}
+  <p class="article-foot worksheet-download"><a href="{{ page.worksheet_file | relative_url }}" download data-funnel-event="worksheet_download_click" class="dk-button dk-button--primary dk-button--lg">Download the Excel worksheet</a></p>
+  {%- endif %}
   <div class="prose">
     {{ content }}
   </div>
-  {%- if page.worksheet_file %}
-  <p class="article-foot"><a href="{{ page.worksheet_file | relative_url }}" download data-funnel-event="worksheet_download_click">Download the Excel worksheet</a></p>
+  {%- if page.worksheet_tool == "cnc-rfq" %}
+  {% include cnc-rfq-tool.html %}
+  {%- elsif page.worksheet_tool == "marine-warranty" %}
+  {% include marine-warranty-tool.html %}
+  {%- elsif page.worksheet_tool == "food-supplier-documents" %}
+  {% include food-supplier-documents-tool.html %}
   {%- endif %}
   {%- if page.worksheet %}
   <section class="worksheet" aria-labelledby="worksheet">
@@ -23,7 +30,7 @@ layout: default
   <section class="next-step" aria-labelledby="next-step">
     <h2 id="next-step">Automate one step of this</h2>
     <p>The course is still being prepared.</p>
-    <a class="dk-button dk-button--primary dk-button--lg" href="{{ '/course/' | relative_url }}?workflow={{ page.niche | default: page.url | split: '/' | last }}" data-funnel-event="course_preview_click">See the course plan</a>
+    <a class="dk-button {% if page.worksheet_file %}dk-button--secondary{% else %}dk-button--primary{% endif %} dk-button--lg" href="{{ '/course/' | relative_url }}?workflow={{ page.niche | default: page.url | split: '/' | last }}" data-funnel-event="course_preview_click">See the course plan</a>
   </section>
   {%- if page.sources %}
   <section class="prose sources" aria-labelledby="sources">

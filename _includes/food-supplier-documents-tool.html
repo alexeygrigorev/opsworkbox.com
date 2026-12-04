@@ -1,0 +1,42 @@
+<section class="prose workflow-tool" aria-labelledby="food-document-check">
+  <h2 id="food-document-check">Food Supplier Document Check</h2>
+  <p>Copy the approved plant and document type from your register. Compare them with the labels on the file.</p>
+  <form id="food-document-form" class="dk-stack" hidden>
+    <div class="workflow-tool__fields">
+      <fieldset class="dk-stack">
+        <legend>Required</legend>
+        <div>
+          <label for="required-site" class="dk-label">Approved plant</label>
+          <input id="required-site" type="text" class="dk-input" maxlength="80" autocomplete="off">
+        </div>
+        <div>
+          <label for="required-type" class="dk-label">Required document type</label>
+          <input id="required-type" type="text" class="dk-input" maxlength="80" autocomplete="off">
+        </div>
+      </fieldset>
+      <fieldset class="dk-stack">
+        <legend>On the file</legend>
+        <div>
+          <label for="file-site" class="dk-label">Plant on file</label>
+          <input id="file-site" type="text" class="dk-input" maxlength="80" autocomplete="off">
+        </div>
+        <div>
+          <label for="file-type" class="dk-label">Document type on file</label>
+          <input id="file-type" type="text" class="dk-input" maxlength="80" autocomplete="off">
+        </div>
+      </fieldset>
+    </div>
+    <div class="dk-cluster">
+      <button type="submit" class="dk-button dk-button--secondary">Check the file</button>
+      <button type="button" class="dk-button" data-sample="certificate">Try CERT-16</button>
+      <button type="button" class="dk-button" data-sample="specification">Try SPEC-08</button>
+    </div>
+  </form>
+  <div id="food-document-result" class="dk-callout dk-callout--info" aria-live="polite" hidden>
+    <div>
+      <h3 tabindex="-1" id="decision"></h3>
+      <ul id="actions"></ul>
+    </div>
+  </div>
+  <script defer src="{{ '/assets/workflow-tools/food-supplier-documents.js' | relative_url }}"></script>
+</section>
