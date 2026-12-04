@@ -12,7 +12,7 @@ worksheet_tool: cnc-rfq
 
 On RFQ-402, the buyer asks for 25 brackets to revision C. You open the drawing and find revision B. Before an estimator prices the job, ask the buyer for revision C or written approval to quote from B. Keep their reply with the drawing the estimator will use.
 
-<figure><img src="/assets/workflows/cnc-rfq-illustration.webp" width="1120" height="747" loading="lazy" decoding="async" alt="A machined part rests on a drawing beside the tools used to check it."><figcaption>Illustration.</figcaption></figure>
+<figure><img src="/assets/workflows/cnc-rfq-photo.webp" width="1120" height="747" loading="lazy" decoding="async" alt="A machinist studies a drawing beside a machined bracket and a caliper."><figcaption>Illustration.</figcaption></figure>
 
 ## Open one worksheet row per part and drawing
 
