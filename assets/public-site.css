@@ -324,6 +324,7 @@ button:disabled { cursor: wait; opacity: .7; }
 
 .crumbs {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: var(--site-space-2);
   margin-bottom: var(--site-space-4);
@@ -941,8 +942,15 @@ body[data-funnel-page="home"] {
 
 @media (pointer: coarse), (max-width: 820px) {
   .intro .button,
-  .site-signin {
-    min-height: 44px;
+  .site-signin,
+  .wordmark,
+  .crumbs a {
+    min-height: var(--site-size-touch);
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
   }
 }
 
