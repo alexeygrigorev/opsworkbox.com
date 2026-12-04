@@ -9,6 +9,9 @@ funnel_page: course
   <header class="article-head">
     <h1>Automate one workflow</h1>
     <p class="dek">Pick one job your team repeats. Write down how it works, then automate and test one step in OpsWorkbox.</p>
+    {%- if site.data.lead_api.base_url != "" %}
+    <p class="course-hero-action"><a class="button button--primary" href="#course-enrollment">Get enrollment updates <span aria-hidden="true">↓</span></a></p>
+    {%- endif %}
   </header>
   <script type="application/json" id="course-workflows">{{ site.data.course_workflows | jsonify }}</script>
   <div class="prose">
@@ -16,7 +19,7 @@ funnel_page: course
     <p>Write down what kicks the job off, the steps, who does each one and when it's finished. Save it in OpsWorkbox as a task template. Automate one step and run it once.</p>
   </div>
   {%- if site.data.lead_api.base_url != "" %}
-  <section class="notify" aria-labelledby="notify-heading">
+  <section class="notify" id="course-enrollment" aria-labelledby="notify-heading">
     <h2 id="notify-heading">Get notified</h2>
     <p data-hide-on-success>Leave your email for an enrollment update.</p>
     {% assign notify_intent = "starter_course" %}{% include notify-form.html intent=notify_intent show_workflow=true explicit_submit_consent=true consent_version="2026-12-notify" %}

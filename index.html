@@ -8,9 +8,11 @@ description: Write SOPs, save task templates, and track recurring and one-off wo
   <h1 id="headline">Write down how work gets done. Then do it again.</h1>
   <p>OpsWorkbox brings SOPs, reusable task templates, and everyday tasks into one workspace for your Business OS.</p>
   <div class="intro__actions">
-    <a class="button button--primary button--lg" href="{{ site.app_url }}">Open OpsWorkbox</a>
     {%- if site.workflows.size > 0 %}
-    <a href="{{ '/workflows/' | relative_url }}">Read the workflow guides</a>
+    <a class="button button--primary button--lg" href="{{ '/workflows/' | relative_url }}">Read the workflow guides</a>
+    <a href="{{ site.app_url }}">Open OpsWorkbox</a>
+    {%- else %}
+    <a class="button button--primary button--lg" href="{{ site.app_url }}">Open OpsWorkbox</a>
     {%- endif %}
   </div>
 </section>

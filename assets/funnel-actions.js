@@ -192,7 +192,11 @@
     var el = event.target.closest ? event.target.closest('[data-funnel-event]') : null;
     if (!el) return;
     var name = el.getAttribute('data-funnel-event');
-    if (name === 'course_preview_click' || name === 'worksheet_download_click') track(name, pageNiche);
+    if (name === 'course_preview_click') {
+      var articleNiche = el.getAttribute('data-event-workflow');
+      track(name, articleNiche && SLUG.test(articleNiche) ? articleNiche : pageNiche);
+    }
+    else if (name === 'worksheet_download_click') track(name, pageNiche);
     else if (name === 'maven_cohort_click') track(name, courseNiche || pageNiche);
   });
 

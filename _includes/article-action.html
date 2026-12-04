@@ -1,0 +1,10 @@
+{%- assign action = site.data.article_actions[page.url] -%}
+{%- if action -%}
+<section class="article-action" id="next-step" aria-labelledby="next-step-heading">
+  <h2 id="next-step-heading">{{ action.title | escape }}</h2>
+  <p>{{ action.description | escape }}</p>
+  <a class="article-action__link" href="{{ '/course/' | relative_url }}?workflow={{ action.workflow | url_encode }}" data-funnel-event="course_preview_click" data-event-workflow="{{ action.workflow | escape }}">
+    {{ action.label | escape }} <span aria-hidden="true">→</span>
+  </a>
+</section>
+{%- endif -%}

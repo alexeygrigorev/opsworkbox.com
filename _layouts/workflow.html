@@ -3,8 +3,9 @@ layout: default
 ---
 <article class="article">
   {% include article-head.html %}
+  {%- assign action = site.data.article_actions[page.url] -%}
   {%- if page.worksheet_file %}
-  <p class="article-foot worksheet-download"><a href="{{ page.worksheet_file | relative_url }}" download data-funnel-event="worksheet_download_click" class="button button--primary button--lg">Download the Excel worksheet</a></p>
+  <p class="article-foot worksheet-download"><a href="{{ page.worksheet_file | relative_url }}" download data-funnel-event="worksheet_download_click" class="button button--primary button--lg">{{ action.worksheet | default: 'Download the Excel worksheet' | escape }}</a></p>
   {%- endif %}
   <div class="prose">
     {{ content }}
@@ -27,10 +28,6 @@ layout: default
     </ol>
   </section>
   {%- endif %}
-  <section class="next-step" aria-labelledby="next-step">
-    <h2 id="next-step">Automate one step of this</h2>
-    <a class="button {% if page.worksheet_file %}button--secondary{% else %}button--primary{% endif %} button--lg" href="{{ '/course/' | relative_url }}?workflow={{ page.niche | default: page.url | split: '/' | last }}" data-funnel-event="course_preview_click">See the course plan</a>
-  </section>
   {%- if page.sources %}
   <section class="prose sources" aria-labelledby="sources">
     <h2 id="sources">Sources</h2>
@@ -41,4 +38,5 @@ layout: default
     </ul>
   </section>
   {%- endif %}
+  {% include article-action.html %}
 </article>

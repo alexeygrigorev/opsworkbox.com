@@ -89,7 +89,7 @@ enabled; the retry reuses the `event_id`, so it cannot create a second lead.
 
 ## Attribution
 
-`assets/funnel.js` keeps two records in `sessionStorage` (cleared when the tab
+`assets/funnel-actions.js` keeps two records in `sessionStorage` (cleared when the tab
 closes; no cookies):
 
 - first touch: entry path, external referrer origin (`https://host/`, never the
@@ -183,3 +183,14 @@ The sandbox collector and report in `DataTalksClub/aws-infra` must recognize
 `workflow_tool_completed` before deploying the client. The daily email adds counts by niche and
 acquisition channel when there are tool events. Use the existing test campaign convention to
 check the collection path without including those events in the daily report.
+
+### Article actions
+
+Each article has one named next action with context from its own example.
+Its destination is keyed to the workflow from that article, including on
+the documentation and comparison pages. The link still works without
+JavaScript. The same `course_preview_click` counter uses the workflow
+on the link when the article does not have a workflow of its own.
+
+The 15 workflow guides keep a separate ungated Excel action. The course
+page shows a shortcut to enrollment registration before the longer explanation.

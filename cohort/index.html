@@ -9,14 +9,12 @@ funnel_page: cohort
   <header class="article-head">
     <h1>{{ site.maven_program_name }}</h1>
     <p class="dek">A live course on mapping, automating and operating a workflow your team uses.</p>
+    <p class="course-hero-action"><a class="button button--primary" href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">See the program on Maven</a></p>
   </header>
   {%- if site.data.lead_api.base_url != "" %}
   <section class="notify" aria-labelledby="notify-heading">
     <h2 id="notify-heading">Get notified</h2>
     {% assign notify_intent = "maven_cohort" %}{% include notify-form.html intent=notify_intent show_workflow=false %}
   </section>
-  <p class="cohort-action"><a class="button button--secondary" href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">See the program on Maven</a></p>
-  {%- else %}
-  <p class="cohort-action"><a class="button button--primary button--lg" href="{{ site.maven_program_url }}" data-funnel-event="maven_cohort_click">See the program on Maven</a></p>
   {%- endif %}
 </article>

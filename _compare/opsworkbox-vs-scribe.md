@@ -45,5 +45,3 @@ For a second case, use a PO with the required details, like CAL-17 in the workbo
 Check whether the intake lead still has to answer status questions after introducing the guide. If so, add a shared place to track the case. If the tester can track the order but gets lost in the lab system, improve the screenshot instructions. Keep the two checks separate so you know which material to change.
 
 The [calibration lab intake checklist](/workflows/calibration-lab-intake/) has the fields to try on a sample order. If recurring work and approvals are the main question, compare [OpsWorkbox and SweetProcess](/compare/opsworkbox-vs-sweetprocess/).
-
-[See the course plan for calibration intake](/course/?workflow=calibration-lab-intake).

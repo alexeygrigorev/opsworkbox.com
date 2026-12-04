@@ -46,5 +46,3 @@ In the Process Street setup, check that the configured branch leads to procureme
 On the next run, give them a delivery that matches the invoice and an actual receiving note. Use a fresh run or Card. Ask the reviewer to tell you what they can skip, and where the record of that decision lives. If both cases follow the same steps in your design, a short SOP with assigned Tasks may be enough. If the second case needs an entirely different chain of checks and approvals, test how the configured branch works before committing to the tool.
 
 The [dental supply reconciliation worksheet](/workflows/dental-procurement/) has the fields you can put into either product. See the [Trainual comparison](/compare/opsworkbox-vs-trainual/) if you're choosing a tool for training people on the procedure.
-
-[See the course plan for dental supply reconciliation](/course/?workflow=dental-procurement).

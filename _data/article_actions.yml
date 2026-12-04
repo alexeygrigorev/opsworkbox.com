@@ -1,0 +1,125 @@
+"/workflows/cnc-rfq/":
+  workflow: cnc-rfq
+  title: "Put the intake check on repeat"
+  description: "Set up one place for the requested revision, the supplier price and the person who needs to follow up."
+  label: "See the CNC intake course plan"
+  worksheet: "Get the CNC quote checklist (.xlsx)"
+"/workflows/marine-warranty/":
+  workflow: marine-warranty
+  title: "Give each partial credit an owner"
+  description: "Build a workflow that matches the claim to its credit memo and assigns any missing approval for review."
+  label: "See the warranty reconciliation course plan"
+  worksheet: "Get the warranty claims tracker (.xlsx)"
+"/workflows/food-supplier-documents/":
+  workflow: food-supplier-documents
+  title: "Send wrong-site files to the right reviewer"
+  description: "Set up a workflow that compares the required plant and document with the file you receive."
+  label: "See the supplier document course plan"
+  worksheet: "Get the supplier document register (.xlsx)"
+"/workflows/commercial-insurance-renewals/":
+  workflow: commercial-insurance-renewals
+  title: "Build a renewal review queue"
+  description: "Give outdated schedules and unconfirmed changes an owner before the packet moves to the account manager."
+  label: "See the renewal review course plan"
+  worksheet: "Get the renewal review sheet (.xlsx)"
+"/workflows/fire-deficiency-quotes/":
+  workflow: fire-deficiency-quotes
+  title: "Route inspection findings to estimating"
+  description: "Set up a handoff for findings that are ready to price and a separate follow-up for missing scope."
+  label: "See the inspection quote course plan"
+  worksheet: "Get the deficiency-to-quote tracker (.xlsx)"
+"/workflows/stormwater-inspection-closeout/":
+  workflow: stormwater-inspection-closeout
+  title: "Assign the next piece of closeout evidence"
+  description: "Route missing photos to the site lead and completed items to the person who verifies them."
+  label: "See the closeout course plan"
+  worksheet: "Get the closeout evidence tracker (.xlsx)"
+"/workflows/subcontractor-pay-applications/":
+  workflow: subcontractor-pay-applications
+  title: "Catch unresolved changes before billing"
+  description: "Build a review that keeps unsupported change items open and sends eligible lines onward."
+  label: "See the pay application course plan"
+  worksheet: "Get the pay application checklist (.xlsx)"
+"/workflows/freight-proof-of-delivery/":
+  workflow: freight-proof-of-delivery
+  title: "Send missing receipts back to dispatch"
+  description: "Set up a per-stop check that tells billing what can move forward and gives dispatch the missing receipt to find."
+  label: "See the delivery receipt course plan"
+  worksheet: "Get the delivery receipt tracker (.xlsx)"
+"/workflows/dental-procurement/":
+  workflow: dental-procurement
+  title: "Assign invoice discrepancies before payment"
+  description: "Build a check that routes quantity, unit and credit questions to the people who can resolve them."
+  label: "See the dental invoice course plan"
+  worksheet: "Get the dental invoice review sheet (.xlsx)"
+"/workflows/restaurant-delivery-reconciliation/":
+  workflow: restaurant-delivery-reconciliation
+  title: "Find which payout difference needs a review"
+  description: "Build a workflow that checks order adjustments, platform statements and deposits at the right level."
+  label: "See the delivery payout course plan"
+  worksheet: "Get the delivery payout tracker (.xlsx)"
+"/workflows/grant-reimbursement-evidence/":
+  workflow: grant-reimbursement-evidence
+  title: "Keep missing proof out of finance review"
+  description: "Set up an evidence check that names the person who can find the receipt or payment record."
+  label: "See the grant packet course plan"
+  worksheet: "Get the reimbursement evidence worksheet (.xlsx)"
+"/workflows/msp-license-reconciliation/":
+  workflow: msp-license-reconciliation
+  title: "Route seat and mapping differences"
+  description: "Build a check that separates a known seat difference from a subscription nobody has mapped yet."
+  label: "See the license reconciliation course plan"
+  worksheet: "Get the license reconciliation worksheet (.xlsx)"
+"/workflows/calibration-lab-intake/":
+  workflow: calibration-lab-intake
+  title: "Send complete orders to the bench"
+  description: "Build an intake check that leaves a missing range with the person who can ask the customer."
+  label: "See the calibration intake course plan"
+  worksheet: "Get the lab intake checklist (.xlsx)"
+"/workflows/continuing-education-credits/":
+  workflow: continuing-education-credits
+  title: "Keep exceptions visible before issuing credits"
+  description: "Set up a review for duplicate attendance and missing evidence before export."
+  label: "See the attendance review course plan"
+  worksheet: "Get the attendance review worksheet (.xlsx)"
+"/workflows/av-rental-scope-changes/":
+  workflow: av-rental-scope-changes
+  title: "Assign each change before the event moves on"
+  description: "Build a workflow that routes gear, crew and client approval questions to the right person."
+  label: "See the AV change course plan"
+  worksheet: "Get the AV change tracker (.xlsx)"
+"/guides/capture-how-the-work-actually-happens/":
+  workflow: food-supplier-documents
+  title: "Turn an interview into a working procedure"
+  description: "Use the supplier QA example to capture where a reviewer stops and who gets the file next."
+  label: "See the supplier document course plan"
+"/guides/choose-first-workflow-systemology/":
+  workflow: cnc-rfq
+  title: "Put one stalled handoff on the map"
+  description: "Use a CNC quote request to trace the delay from intake to estimating, then choose one check to build."
+  label: "See the CNC intake course plan"
+"/guides/document-a-workflow-before-automating/":
+  workflow: marine-warranty
+  title: "Build from the rules you wrote down"
+  description: "Use the warranty example to turn a missing-approval rule into a workflow you can run against sample claims."
+  label: "See the warranty reconciliation course plan"
+"/compare/opsworkbox-vs-process-street/":
+  workflow: dental-procurement
+  title: "Build the short-shipment workflow"
+  description: "Use the dental invoice exercise to assign a supplier follow-up and keep the receiving record with the review."
+  label: "See the dental invoice course plan"
+"/compare/opsworkbox-vs-scribe/":
+  workflow: calibration-lab-intake
+  title: "Give the calibration hold an owner"
+  description: "Turn the screenshot instructions into an intake task with its own status, owner and required evidence."
+  label: "See the calibration intake course plan"
+"/compare/opsworkbox-vs-sweetprocess/":
+  workflow: grant-reimbursement-evidence
+  title: "Try the reimbursement workflow"
+  description: "Set up the missing-receipt decision and see what happens when the evidence check stays open."
+  label: "See the grant reimbursement course plan"
+"/compare/opsworkbox-vs-trainual/":
+  workflow: dental-procurement
+  title: "Try a live purchasing handoff"
+  description: "Take the supply shortage from the receiving note to the open supplier task and keep the correction with the invoice."
+  label: "See the purchasing course plan"

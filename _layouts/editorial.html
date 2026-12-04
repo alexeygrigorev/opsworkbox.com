@@ -3,6 +3,9 @@ layout: default
 ---
 <article class="article">
   {% include article-head.html %}
+  {%- if site.data.article_actions[page.url] %}
+  <a class="article-action-jump" href="#next-step">See the related course <span aria-hidden="true">↓</span></a>
+  {%- endif %}
   <div class="prose">
     {{ content }}
   </div>
@@ -16,5 +19,5 @@ layout: default
     </ul>
   </section>
   {%- endif %}
-  <p class="article-foot"><a href="{{ '/workflows/' | relative_url }}">Browse workflow guides</a></p>
+  {% include article-action.html %}
 </article>

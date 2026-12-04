@@ -47,5 +47,3 @@ Then change the instructions for the following month. In the OpsWorkbox test, a 
 In SweetProcess, check the approval step for the edited procedure. Try an in-progress assignment before relying on how an edit affects it. Ask the grants lead where they would look to see which instructions an open packet is using.
 
 Use the [grant reimbursement packet checklist](/workflows/grant-reimbursement-evidence/) to try the same example. For a tool aimed at recording on-screen steps, see [OpsWorkbox vs Scribe](/compare/opsworkbox-vs-scribe/).
-
-[See the course plan for grant reimbursement](/course/?workflow=grant-reimbursement-evidence).

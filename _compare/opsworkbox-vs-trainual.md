@@ -44,5 +44,3 @@ Give two colleagues the sample shortage. Let one take the training example, then
 Try changing the instructions as well. Suppose a buyer now needs to attach the credit memo before closing the case. Update the training example and the recurring Tasks the team uses.
 
 In either tool, have a reviewer find the new instruction and show where the evidence is on one finished sample. Use the training completion record to see who completed the assigned version. Use the original invoice and its correction to check whether the actual shortage is resolved.
-
-[See the course plan for dental supply reconciliation](/course/?workflow=dental-procurement).
