@@ -7,7 +7,7 @@
     <img src="{{ '/assets/illustrations/' | append: art_slug | append: '.webp' | relative_url }}" width="{{ art.width }}" height="{{ art.height }}" decoding="async" alt="{{ art.alt | escape }}">
   </figure>
   {%- if tool %}
-  {% include tool-preview.html tool=tool slug=page.worksheet_tool href=page.url %}
+  {% include tool-preview.html tool=tool slug=page.worksheet_tool %}
   {%- endif %}
 </div>
 {%- endif %}

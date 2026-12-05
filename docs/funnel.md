@@ -77,9 +77,10 @@ Leads go to the first-party collector in `DataTalksClub/aws-infra`
 - `base_url` set to the HTTPS API base: the form posts to `<base_url>/signup`
   and funnel events go to `<base_url>/event`. Non-HTTPS values are ignored.
 
-A lead exists only when `/signup` answers `200 {"ok":true}`. Opening a page,
-clicking a button or pressing Notify me is not a lead. Retries reuse the same
-`event_id`; the collector deduplicates by lowercased email per list.
+The collector counts a lead when it saves a new email for a waitlist. A
+`200 {"ok":true}` acknowledges an accepted request, including an email already
+on that list. Retries reuse the same `event_id`. The collector deduplicates
+by lowercased email per list.
 
 Without JavaScript the form stays hidden and the page says the form needs
 JavaScript. Waiting, invalid input, offline, rate-limited and server-error
@@ -113,9 +114,8 @@ derives the channel.
 The worksheet event records an activation of the download link. The browser
 downloads the workbook directly, regardless of tracking availability.
 
-Umami is optional. Fill `_data/analytics.yml` with the script URL and a
-dedicated OpsWorkbox website ID; until then no Umami script loads. Umami
-properties are `niche`, `intent`, `touch` (entry page type) and `channel`.
+See [Experiment analytics](experiment-analytics.md) for the public Umami site,
+the saved funnels and the difference between a browser acknowledgement and a new lead.
 
 ## SEO
 

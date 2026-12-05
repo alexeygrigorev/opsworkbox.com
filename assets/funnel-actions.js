@@ -80,18 +80,13 @@
 
   function pageType(path) {
     if (path === '/' || path === '/index.html') return 'home';
-    var m = /^\/(workflows|guides|compare|course|cohort)\/(.*)$/.exec(path);
+    if (path === '/systemology/') return 'method';
+    var m = /^\/(industries|workflows|guides|compare|course|cohort)\/(.*)$/.exec(path);
     if (!m) return 'other';
+    if (m[1] === 'industries') return 'industry';
     if (m[1] === 'workflows') return m[2] ? 'workflow' : 'workflows';
     if (m[1] === 'guides') return m[2] ? 'guide' : 'guides';
     return m[1];
-  }
-
-  function channelOf(t) {
-    if (t.utm_source) return 'utm:' + t.utm_source;
-    if (t.utm_medium) return 'utm:' + t.utm_medium;
-    if (t.referrer) return t.referrer.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-    return 'direct';
   }
 
   var currentUtm = utmFromUrl();
@@ -124,12 +119,26 @@
     return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
   }
 
-  var umamiBase = { touch: pageType(firstTouch.path || '/'), channel: channelOf(firstTouch) };
+  function trackUmami(name, niche, context) {
+    var props = {
+      entry_type: pageType(firstTouch.path || '/'),
+      page_type: funnelPage || pageType(window.location.pathname),
+      niche: niche && SLUG.test(niche) ? niche : 'none'
+    };
+    Object.keys(context || {}).forEach(function (key) { props[key] = context[key]; });
+    if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, props);
+  }
 
-  function track(name, niche, intent) {
-    var props = { touch: umamiBase.touch, channel: umamiBase.channel, niche: niche || 'none' };
-    if (intent) props.intent = intent;
+  var UMAMI_ACTIONS = {
+    workflow_tool_completed: 'tool_completed',
+    worksheet_download_click: 'resource_click',
+    course_preview_click: 'offer_cta_click',
+    course_preview_view: 'offer_view',
+    starter_offer_click: 'buy_click',
+    maven_cohort_click: 'cohort_click'
+  };
 
+  function track(name, niche, context) {
     var action = COLLECTOR_ACTIONS[name];
     if (collector && action) {
       var body = attribution();
@@ -144,19 +153,14 @@
       } catch (e) { /* ignore */ }
     }
 
-    function sendUmami() {
-      if (window.umami && typeof window.umami.track === 'function') {
-        window.umami.track(name, props);
-        return true;
-      }
-      return false;
-    }
-    if (!sendUmami()) window.addEventListener('load', sendUmami, { once: true });
+    if (UMAMI_ACTIONS[name]) trackUmami(UMAMI_ACTIONS[name], niche, context);
   }
 
   var funnelPage = document.body.getAttribute('data-funnel-page');
   var pageNiche = document.body.getAttribute('data-niche') || '';
   var courseNiche = '';
+  var contentPage = /^(?:\/industries\/[^/]+\/|\/workflows\/[^/]+\/|\/guides\/[^/]+\/|\/compare\/[^/]+\/|\/systemology\/)$/;
+  if (contentPage.test(window.location.pathname)) trackUmami('content_view', pageNiche);
 
   if (funnelPage === 'workflow' && pageNiche) track('workflow_guide_view', pageNiche);
 
@@ -213,12 +217,12 @@
         enrollment.querySelector('h2').focus();
         if (!offerTracked) {
           offerTracked = true;
-          track('starter_offer_click', courseNiche);
+          track('starter_offer_click', courseNiche, { offer: 'starter_course' });
         }
       });
       enrollment.addEventListener('close', function () { buy.focus(); });
     }
-    track('course_preview_view', courseNiche);
+    track('course_preview_view', courseNiche, { offer: 'starter_course' });
   }
 
   document.addEventListener('click', function (event) {
@@ -227,10 +231,11 @@
     var name = el.getAttribute('data-funnel-event');
     if (name === 'course_preview_click') {
       var articleNiche = el.getAttribute('data-event-workflow');
-      track(name, articleNiche && SLUG.test(articleNiche) ? articleNiche : pageNiche);
+      track(name, articleNiche && SLUG.test(articleNiche) ? articleNiche : pageNiche, { offer: 'starter_course' });
     }
-    else if (name === 'worksheet_download_click') track(name, pageNiche);
-    else if (name === 'maven_cohort_click') track(name, courseNiche || pageNiche);
+    else if (name === 'worksheet_download_click') track(name, pageNiche, { resource: 'worksheet' });
+    else if (name === 'tool_preview_click') trackUmami('resource_click', el.getAttribute('data-event-workflow') || pageNiche, { resource: 'tool' });
+    else if (name === 'maven_cohort_click') track(name, courseNiche || pageNiche, { offer: 'maven_cohort' });
   });
 
   // Waitlist forms.
@@ -260,10 +265,12 @@
     var trap = form.querySelector('input[name=website]');
     var select = form.querySelector('[data-workflow-select]');
     var list = form.getAttribute('data-intent');
+    var signupEvent = list === 'maven_cohort' ? 'cohort_signup_' : 'signup_';
     var consentVersion = form.getAttribute('data-consent-version') || '';
     var label = button.textContent;
     var eventId = uuid(); // kept across retries of the same signup
     var busy = false;
+    var submitTracked = false;
 
     function setBusy(on) {
       busy = on;
@@ -323,6 +330,10 @@
       if (consentVersion) payload.consent_version = consentVersion;
       if (niche && SLUG.test(niche)) payload.niche = niche;
 
+      if (!submitTracked) {
+        submitTracked = true;
+        trackUmami(signupEvent + 'submit', niche, { offer: list });
+      }
       setBusy(true);
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
       var timer = window.setTimeout(function () { if (controller) controller.abort(); }, 15000);
@@ -339,7 +350,14 @@
             form.hidden = true;
             Array.prototype.forEach.call(document.querySelectorAll('[data-hide-on-success]'), function (el) { el.hidden = true; });
             if (done) { done.hidden = false; done.focus(); }
-            // No client event: saved signups are counted only by the collector.
+            // An acknowledgement includes already registered addresses. Only AWS counts new leads.
+            if (!payload.website) {
+              var key = 'owb_accepted_' + list;
+              if (!load(key)) {
+                store(key, true);
+                trackUmami(signupEvent + 'accepted', niche, { offer: list });
+              }
+            }
             return;
           }
           if (response.status === 429) { showError('rate'); return; }

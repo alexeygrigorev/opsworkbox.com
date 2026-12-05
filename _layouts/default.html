@@ -27,11 +27,12 @@
   <link rel="stylesheet" href="{{ '/assets/industry.css' | relative_url }}">
   {%- endif %}
   {%- if site.data.analytics.umami_script_url != "" and site.data.analytics.umami_website_id != "" %}
-  <script defer src="{{ site.data.analytics.umami_script_url }}" data-website-id="{{ site.data.analytics.umami_website_id }}" data-domains="opsworkbox.com" data-do-not-track="true"></script>
+  <script defer src="{{ '/assets/analytics-privacy.js' | relative_url }}"></script>
+  <script defer src="{{ site.data.analytics.umami_script_url }}" data-website-id="{{ site.data.analytics.umami_website_id }}" data-domains="opsworkbox.com,www.opsworkbox.com" data-do-not-track="true" data-exclude-hash="true" data-before-send="opsworkboxAnalyticsPayload"></script>
   {%- endif %}
   <script defer src="{{ '/assets/funnel-actions.js' | relative_url }}"{% if site.data.lead_api.base_url != "" %} data-collector="{{ site.data.lead_api.base_url }}"{% endif %}></script>
 </head>
-<body{% if page.funnel_page %} data-funnel-page="{{ page.funnel_page }}"{% endif %}{% if page.collection == 'workflows' %} data-niche="{{ page.niche | default: page.url | split: '/' | last }}"{% endif %}>
+<body{% if page.funnel_page %} data-funnel-page="{{ page.funnel_page }}"{% endif %}{% if page.collection == 'workflows' or page.collection == 'industries' %} data-niche="{{ page.niche | default: page.url | split: '/' | last }}"{% endif %}>
   {%- assign current_path = page.url | remove: 'index.html' -%}
   {%- assign sections = 'workflows,guides,compare,course' | split: ',' -%}
   {%- capture section_links -%}

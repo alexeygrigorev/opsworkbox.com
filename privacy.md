@@ -22,7 +22,7 @@ OpsWorkbox stores the SOPs, templates, tasks, attachments, and other information
 
 ## Usage analytics
 
-OpsWorkbox uses Umami to understand how people use the service. Application events include signups, sign-ins, and use of the CLI, MCP, or API. These events use operation and result labels and exclude account details and workspace content. Website analytics may record which public pages people visit.
+OpsWorkbox uses Umami to understand how people use the service. Application events include signups, sign-ins, and use of the CLI, MCP, or API. These events use operation and result labels and exclude account details and workspace content. On the public site, Umami counts page visits, clicks on resources and course links, and whether the waitlist form received a successful response. It can receive campaign labels and the referring site. It does not receive waitlist email addresses or worksheet inputs.
 
 ## Course waitlists
 

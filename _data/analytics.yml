@@ -1,4 +1,3 @@
-# Umami (cookie-free). Leave both empty until a dedicated OpsWorkbox site ID
-# exists on the existing Umami instance. Nothing loads while either is empty.
-umami_script_url: ""
-umami_website_id: ""
+# Same Umami server as the app, separate website for the public funnel.
+umami_script_url: "https://umami.169.58.119.163.sslip.io/script.js"
+umami_website_id: "8cf34c60-fed8-44f6-86da-567efc52756c"
