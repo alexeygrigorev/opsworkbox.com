@@ -1,6 +1,10 @@
-# Analytics for content and offer experiments
+# OpsWorkbox experiment analytics
 
 Use the shared self-hosted Umami instance. Give each public site its own website ID so pages, sources and conversion definitions can be checked independently. Start with [OpsWorkbox Public](https://umami.169.58.119.163.sslip.io/websites/8cf34c60-fed8-44f6-86da-567efc52756c). The existing OpsWorkbox application property holds sign-in and API activity.
+
+For another site, use the [shared website analytics playbook](analytics-playbook.md).
+These notes document the reference implementation and the reports specific to
+OpsWorkbox.
 
 ## What to check
 
@@ -54,14 +58,12 @@ The installed Umami 3.0.3 groups by website and Umami session and applies report
 
 Log each test in the build log with the date, page, hypothesis, audience, one primary metric and its denominator, a comparison window and the next change. Give small samples time to accumulate.
 
-## Add another site
+## Implementation and release
 
-1. Inventory its trackers, live metrics and consent behavior. Register a separate website ID in the existing instance, or reuse the verified property that already owns those exact pages. Keep the existing history. Add the tracker once per navigation.
-2. Use the event names above for the same visible actions. Keep authoritative signup, payment and activation records in the system that performs each operation.
-3. Use a hostname allowlist. Preserve consent behavior. Keep only canonical paths, approved campaign labels and the referrer origin. Block email, arbitrary query values, search text, tokens, form fields and tool values. Suppress synthetic traffic tagged with `utm_source=test` and verify the site-specific opt-out settings.
-4. Save the two reports. Use the site's Search Console property for query data. Document the go-live time and source of truth for each metric.
-5. Verify in a rendered browser before and after deployment on desktop and mobile. Test repeated, invalid, rejected, already subscribed, offline and blocked-tracker behavior and the consent or opt-out path. Intercept the collector in tests to avoid creating real emails. Send only an explicitly named technical probe when verifying production data ingestion. Then check the matching website in Umami and review a complete day of results before retiring existing counters.
-
-DataTalks.Club already has an analytics configuration for the Academy. Check the property and its coverage first. AI Shipping Labs requires affirmative consent for optional analytics. Preserve its consent checks and keep its existing business records authoritative. The current rollout covers the public OpsWorkbox site.
+- [Tracker configuration](../_data/analytics.yml) and [shared layout](../_layouts/default.html)
+- [Canonical URLs, approved campaign tags and payload filtering](../assets/analytics-privacy.js)
+- [Course, resource and form event hooks](../assets/funnel-actions.js)
+- [AWS collector and daily email](https://github.com/DataTalksClub/aws-infra/tree/main/sandbox/opsworkbox) for confirmed registrations
+- [Production cutover](https://github.com/alexeygrigorev/opsworkbox.com/actions/runs/47512875175) and [AWS checks](https://github.com/DataTalksClub/aws-infra/actions/runs/47513003720), 5 December 2026
 
 [Umami event properties](https://docs.umami.is/docs/event-data) · [Umami funnel reports](https://docs.umami.is/docs/funnel) · [Umami 3.0.3 tracker source](https://github.com/umami-software/umami/blob/v3.0.3/src/tracker/index.js)
