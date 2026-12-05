@@ -5,10 +5,8 @@
  *    path, the referrer origin (external sites only) and UTM values in
  *    sessionStorage as the first touch. A page opened with UTM values becomes
  *    the last touch. Internal links never carry UTM parameters.
- * 2. Events: anonymous funnel actions go to the collector's /event endpoint
- *    and, when configured, to Umami. No email, name or free text.
- * 3. Notify me: post the waitlist signup to /signup. Leads are counted only
- *    by the collector (waitlist_saved); the client never reports a saved lead.
+ * 2. Events: Umami records anonymous page and funnel activity.
+ * 3. Waitlists: AWS stores registrations submitted through /signup.
  */
 (function () {
   'use strict';
@@ -17,16 +15,6 @@
   var LAST_KEY = 'owb_last_touch_v1';
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   var SLUG = /^[a-z0-9][a-z0-9_-]{0,39}$/;
-  var COLLECTOR_ACTIONS = {
-    workflow_guide_view: 'guide_view',
-    worksheet_download_click: 'worksheet_download_click',
-    workflow_tool_completed: 'workflow_tool_completed',
-    course_preview_click: 'course_preview_click',
-    course_preview_view: 'course_preview_view',
-    starter_offer_click: 'starter_offer_click',
-    maven_cohort_click: 'maven_cohort_click'
-  };
-
   var script = document.currentScript;
   var collector = script && script.getAttribute('data-collector');
   if (!collector || collector.indexOf('https://') !== 0) collector = null; // never send to an insecure endpoint
@@ -99,7 +87,7 @@
   if (Object.keys(currentUtm).length) store(LAST_KEY, currentUtm);
   var lastUtm = load(LAST_KEY) || currentUtm;
 
-  // Attribution fields shared by /signup and /event (contract v1).
+  // Attribution fields for the waitlist receipt (contract v1).
   function attribution() {
     var a = { path: cleanPath(window.location.pathname), referrer: externalReferrer() };
     for (var i = 0; i < UTM.length; i++) if (lastUtm[UTM[i]]) a[UTM[i]] = lastUtm[UTM[i]];
@@ -129,44 +117,15 @@
     if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, props);
   }
 
-  var UMAMI_ACTIONS = {
-    workflow_tool_completed: 'tool_completed',
-    worksheet_download_click: 'resource_click',
-    course_preview_click: 'offer_cta_click',
-    course_preview_view: 'offer_view',
-    starter_offer_click: 'buy_click',
-    maven_cohort_click: 'cohort_click'
-  };
-
-  function track(name, niche, context) {
-    var action = COLLECTOR_ACTIONS[name];
-    if (collector && action) {
-      var body = attribution();
-      body.event_id = uuid();
-      body.action = action;
-      if (niche && SLUG.test(niche)) body.niche = niche;
-      try {
-        fetch(collector + '/event', {
-          method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true,
-          headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-        }).catch(function () { /* analytics only: ignore */ });
-      } catch (e) { /* ignore */ }
-    }
-
-    if (UMAMI_ACTIONS[name]) trackUmami(UMAMI_ACTIONS[name], niche, context);
-  }
-
   var funnelPage = document.body.getAttribute('data-funnel-page');
   var pageNiche = document.body.getAttribute('data-niche') || '';
   var courseNiche = '';
   var contentPage = /^(?:\/industries\/[^/]+\/|\/workflows\/[^/]+\/|\/guides\/[^/]+\/|\/compare\/[^/]+\/|\/systemology\/)$/;
   if (contentPage.test(window.location.pathname)) trackUmami('content_view', pageNiche);
 
-  if (funnelPage === 'workflow' && pageNiche) track('workflow_guide_view', pageNiche);
-
   if (funnelPage === 'workflow' && SLUG.test(pageNiche)) {
     document.addEventListener('opsworkbox:tool-completed', function () {
-      track('workflow_tool_completed', pageNiche);
+      trackUmami('tool_completed', pageNiche);
     }, { once: true });
   }
 
@@ -217,12 +176,12 @@
         enrollment.querySelector('h2').focus();
         if (!offerTracked) {
           offerTracked = true;
-          track('starter_offer_click', courseNiche, { offer: 'starter_course' });
+          trackUmami('buy_click', courseNiche, { offer: 'starter_course' });
         }
       });
       enrollment.addEventListener('close', function () { buy.focus(); });
     }
-    track('course_preview_view', courseNiche, { offer: 'starter_course' });
+    trackUmami('offer_view', courseNiche, { offer: 'starter_course' });
   }
 
   document.addEventListener('click', function (event) {
@@ -231,11 +190,11 @@
     var name = el.getAttribute('data-funnel-event');
     if (name === 'course_preview_click') {
       var articleNiche = el.getAttribute('data-event-workflow');
-      track(name, articleNiche && SLUG.test(articleNiche) ? articleNiche : pageNiche, { offer: 'starter_course' });
+      trackUmami('offer_cta_click', articleNiche && SLUG.test(articleNiche) ? articleNiche : pageNiche, { offer: 'starter_course' });
     }
-    else if (name === 'worksheet_download_click') track(name, pageNiche, { resource: 'worksheet' });
+    else if (name === 'worksheet_download_click') trackUmami('resource_click', pageNiche, { resource: 'worksheet' });
     else if (name === 'tool_preview_click') trackUmami('resource_click', el.getAttribute('data-event-workflow') || pageNiche, { resource: 'tool' });
-    else if (name === 'maven_cohort_click') track(name, courseNiche || pageNiche, { offer: 'maven_cohort' });
+    else if (name === 'maven_cohort_click') trackUmami('cohort_click', courseNiche || pageNiche, { offer: 'maven_cohort' });
   });
 
   // Waitlist forms.

@@ -12,7 +12,7 @@ Use the shared self-hosted Umami instance. Give each public site its own website
 | Where the offer loses people | Umami Course to waitlist funnel. It includes visitors who landed straight on the offer. |
 | How many people joined | AWS collector and daily email. Count new email addresses per list and use the collector's distinct email total across lists when reporting people. |
 
-Use the same dates and site when comparing pages. Read the counts next to each rate. On Mondays save the previous seven complete days and the rolling 28 days, in Europe/Berlin. Mark unavailable sources as unavailable. Earlier AWS totals cannot reconstruct browser sessions.
+Use the same dates and site when comparing pages. Read the counts next to each rate. On Mondays save the previous seven complete days and the rolling 28 days, in Europe/Berlin. Mark unavailable sources as unavailable. AWS stores waitlist registrations. All new website activity goes to Umami. Historical AWS activity totals cannot reconstruct browser sessions.
 
 ## Event contract
 

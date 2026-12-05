@@ -72,10 +72,8 @@ is published.
 Leads go to the first-party collector in `DataTalksClub/aws-infra`
 (`sandbox/opsworkbox`, contract v1). Configure it in `_data/lead_api.yml`:
 
-- `base_url` empty: `/course/` and `/cohort/` show static prelaunch text, no
-  form, and the site sends no events.
-- `base_url` set to the HTTPS API base: the form posts to `<base_url>/signup`
-  and funnel events go to `<base_url>/event`. Non-HTTPS values are ignored.
+- An empty base URL disables the forms and shows their existing fallback text.
+- An HTTPS base URL enables the forms, which post to `<base_url>/signup`.
 
 The collector counts a lead when it saves a new email for a waitlist. A
 `200 {"ok":true}` acknowledges an accepted request, including an email already
@@ -97,25 +95,14 @@ closes; no cookies):
   path or query), UTM source/medium/campaign/content/term;
 - last touch: UTM values from the most recent page opened with UTM parameters.
 
-Internal links carry no UTM parameters. Both records are sent with `/signup`
-and `/event` in the contract's `first_touch` / top-level fields. The collector
+Internal links carry no UTM parameters. Both records are sent with `/signup` in the contract's `first_touch` / top-level fields. The collector
 derives the channel.
 
 ## Events
 
-| Event | When | Collector action |
-|---|---|---|
-| `workflow_guide_view` | a workflow guide loads | `guide_view` |
-| `worksheet_download_click` | a guide's Excel download link is clicked | `worksheet_download_click` |
-| `course_preview_click` | the guide's primary button is clicked | `course_preview_click` |
-| `course_preview_view` | `/course/` loads (`niche` from a matching published guide or campaign job) | `course_preview_view` |
-| `maven_cohort_click` | the Maven program link is clicked | `maven_cohort_click` |
-
-The worksheet event records an activation of the download link. The browser
-downloads the workbook directly, regardless of tracking availability.
-
-See [Experiment analytics](experiment-analytics.md) for the public Umami site,
-the saved funnels and the difference between a browser acknowledgement and a new lead.
+Umami is the source for browser analytics. The website sends waitlist
+registrations to AWS. See [Experiment analytics](experiment-analytics.md)
+for the event contract and saved funnels.
 
 ## SEO
 
@@ -173,23 +160,16 @@ Google Search Console uses its own sitemap and URL Inspection reports.
 ### Browser tool measurement
 
 The first wave adds checks for CNC quote intake, marine warranty credits and food supplier documents.
-The article and Excel file work without JavaScript. After an edit, the first completed manual
-check on each guide page view can emit `workflow_tool_completed` through the same anonymous collector.
-Sample runs, missing required values and repeats on the same page view do not add a count.
-The event includes the existing page and channel attribution and the workflow slug.
-Tool inputs and results stay in the browser.
-
-The sandbox collector and report in `DataTalksClub/aws-infra` must recognize
-`workflow_tool_completed` before deploying the client. The daily email adds counts by niche and
-acquisition channel when there are tool events. Use the existing test campaign convention to
-check the collection path without including those events in the daily report.
+The article and Excel file work without JavaScript. After an edit, the first valid manual check on each guide page view can emit
+`tool_completed` in Umami. Sample runs, missing required values and repeats
+do not count. Tool inputs and results stay in the browser.
 
 ### Article actions
 
 Each article has one named next action with context from its own example.
 Its destination is keyed to the workflow from that article, including on
 the documentation and comparison pages. The link still works without
-JavaScript. The same `course_preview_click` counter uses the workflow
+JavaScript. The `offer_cta_click` event uses the workflow
 on the link when the article does not have a workflow of its own.
 
 The 15 workflow guides keep a separate ungated Excel action. The course
